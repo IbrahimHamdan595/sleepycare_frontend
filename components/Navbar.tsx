@@ -15,6 +15,7 @@ import {
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useCartStore } from "@/lib/store/cart";
+import { useHydrated } from "@/lib/hooks/useHydrated";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { useCategories } from "@/lib/hooks/useQueries";
 import { Button } from "./ui/Button";
@@ -30,8 +31,15 @@ export function Navbar() {
   const userMenuRef = useRef<HTMLDivElement>(null);
   const categoriesRef = useRef<HTMLDivElement>(null);
   // Subscribe to the items themselves, so the badge updates the moment something is added.
-  const totalItems = useCartStore((state) => state.items.reduce((sum, item) => sum + item.quantity, 0));
-  const { user, isAuthenticated, logout } = useAuth();
+  const hydrated = useHydrated();
+  const storedItems = useCartStore((state) => state.items.reduce((sum, item) => sum + item.quantity, 0));
+  const auth = useAuth();
+  // The cart and the login live in the browser; show them only after the first
+  // render, so it matches the HTML the server sent.
+  const totalItems = hydrated ? storedItems : 0;
+  const user = hydrated ? auth.user : null;
+  const isAuthenticated = hydrated && auth.isAuthenticated;
+  const logout = auth.logout;
 
   // Close menus when clicking outside
   useEffect(() => {
@@ -142,12 +150,14 @@ export function Navbar() {
             {/* Actions */}
             <div className="flex items-center space-x-4">
               <button
+                type="button"
                 onClick={() => setCartOpen(true)}
-                className="relative text-gray-700 hover:text-primary-600 transition-colors"
+                aria-label={totalItems > 0 ? `Open cart, ${totalItems} items` : "Open cart"}
+                className="relative w-10 h-10 flex items-center justify-center text-gray-700 hover:text-primary-700 transition-colors"
               >
-                <ShoppingCart className="w-6 h-6" />
+                <ShoppingCart className="w-6 h-6" aria-hidden="true" />
                 {totalItems > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-primary-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  <span className="absolute -top-0.5 -right-0.5 bg-primary-700 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center" aria-hidden="true">
                     {totalItems}
                   </span>
                 )}
@@ -237,8 +247,11 @@ export function Navbar() {
 
               {/* Mobile menu button */}
               <button
+                type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden text-gray-700"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
+                className="md:hidden w-10 h-10 flex items-center justify-center text-gray-700"
               >
                 {mobileMenuOpen ? (
                   <X className="w-6 h-6" />
@@ -330,8 +343,22 @@ export function Navbar() {
                       <p className="text-sm font-medium text-gray-900">
                         {user.name}
                       </p>
-                      <p className="text-xs text-gray-500">{user.email}</p>
+                      <p className="text-xs text-gray-700">{user.email}</p>
                     </div>
+                    <Link
+                      href="/orders"
+                      className="block py-2 text-gray-800 font-medium"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      My orders
+                    </Link>
+                    <Link
+                      href="/profile"
+                      className="block py-2 text-gray-800 font-medium"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      My account
+                    </Link>
                     <button
                       onClick={() => {
                         handleLogout();

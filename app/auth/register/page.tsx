@@ -7,16 +7,25 @@ import { Mail, Lock, User } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { authApi } from '@/lib/api/api';
 import { useAuthStore } from '@/lib/store/auth';
+import { safeRedirect } from '@/lib/safeRedirect';
+
+const inputClass =
+  'w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg placeholder:text-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none';
+
+const redirectParam = () =>
+  typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('redirect');
+
+const FIELDS = [
+  { name: 'name', label: 'Full name', type: 'text', autoComplete: 'name', icon: User },
+  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', icon: Mail },
+  { name: 'password', label: 'Password (at least 6 characters)', type: 'password', autoComplete: 'new-password', icon: Lock },
+  { name: 'confirmPassword', label: 'Repeat the password', type: 'password', autoComplete: 'new-password', icon: Lock },
+] as const;
 
 export default function RegisterPage() {
   const router = useRouter();
-  const setUser = useAuthStore(state => state.setUser);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-  });
+  const setUser = useAuthStore((state) => state.setUser);
+  const [formData, setFormData] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -25,151 +34,74 @@ export default function RegisterPage() {
     setError('');
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
+      setError('The two passwords are different.');
       return;
     }
 
     setLoading(true);
     try {
-      await authApi.register({
-        name: formData.name,
-        email: formData.email,
-        password: formData.password,
-      });
+      await authApi.register({ name: formData.name, email: formData.email, password: formData.password });
       const user = await authApi.getCurrentUser();
       setUser(user);
-      router.push('/auth/login');
+      // Signed in already: carry on to where they were going (e.g. checkout).
+      router.push(safeRedirect(redirectParam()));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Registration failed. Please try again.');
+      setError(err instanceof Error ? err.message : 'We couldn’t create your account. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const loginHref = redirectParam() ? `/auth/login?redirect=${encodeURIComponent(redirectParam()!)}` : '/auth/login';
 
   return (
     <div className="w-full max-w-md">
       <div className="bg-white rounded-2xl shadow-xl p-8">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Create Account</h1>
-          <p className="text-gray-600">Join WipesMart today</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Create your account</h1>
+          <p className="text-gray-700">To place orders and follow their delivery.</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
           {error && (
-            <div className="bg-red-50 text-red-700 p-3 rounded-lg text-sm">
+            <div role="alert" className="bg-red-50 text-red-800 p-3 rounded-lg text-sm">
               {error}
             </div>
           )}
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Full Name
-            </label>
-            <div className="relative">
-              <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="John Doe"
-                required
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
-              />
+          {FIELDS.map(({ name, label, type, autoComplete, icon: Icon }) => (
+            <div key={name}>
+              <label htmlFor={`register-${name}`} className="block text-sm font-medium text-gray-800 mb-2">
+                {label}
+              </label>
+              <div className="relative">
+                <Icon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" aria-hidden="true" />
+                <input
+                  id={`register-${name}`}
+                  name={name}
+                  type={type}
+                  autoComplete={autoComplete}
+                  value={formData[name]}
+                  onChange={(e) => setFormData({ ...formData, [name]: e.target.value })}
+                  required
+                  minLength={type === 'password' ? 6 : undefined}
+                  className={inputClass}
+                />
+              </div>
             </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Email Address
-            </label>
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="you@example.com"
-                required
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="••••••••"
-                required
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Confirm Password
-            </label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-              <input
-                type="password"
-                name="confirmPassword"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                placeholder="••••••••"
-                required
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="flex items-start space-x-2">
-            <input type="checkbox" required className="mt-1 text-primary-600 rounded" />
-            <label className="text-sm text-gray-700">
-              I agree to the{' '}
-              <a href="#" className="text-primary-600 hover:text-primary-700">
-                Terms of Service
-              </a>{' '}
-              and{' '}
-              <a href="#" className="text-primary-600 hover:text-primary-700">
-                Privacy Policy
-              </a>
-            </label>
-          </div>
+          ))}
 
           <Button type="submit" className="w-full" size="lg" disabled={loading}>
-            {loading ? 'Creating account...' : 'Create Account'}
+            {loading ? 'Creating your account...' : 'Create account'}
           </Button>
         </form>
 
-        <div className="mt-6 text-center">
-          <p className="text-gray-600">
-            Already have an account?{' '}
-            <Link
-              href="/auth/login"
-              className="text-primary-600 font-semibold hover:text-primary-700"
-            >
-              Sign in
-            </Link>
-          </p>
-        </div>
+        <p className="mt-6 text-center text-gray-700">
+          Already have an account?{' '}
+          <Link href={loginHref} className="text-primary-700 font-semibold hover:text-primary-800 hover:underline underline-offset-4">
+            Sign in
+          </Link>
+        </p>
       </div>
     </div>
   );

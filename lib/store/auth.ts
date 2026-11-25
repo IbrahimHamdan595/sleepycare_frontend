@@ -27,7 +27,8 @@ export const useAuthStore = create<AuthStore>()(
       return {
         user: null,
         isAuthenticated: false,
-        isLoading: true,
+        // Checked once per page load by AuthBootstrap when a token is stored.
+        isLoading: false,
 
         setUser: (user: UserRead | null) => {
           set({

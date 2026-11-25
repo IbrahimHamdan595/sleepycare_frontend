@@ -9,6 +9,7 @@ import { useCartStore } from "@/lib/store/cart";
 import { useAuthStore } from "@/lib/store/auth";
 import { formatPrice } from "@/lib/utils";
 import { useCreateOrder } from "@/lib/hooks/useQueries";
+import { useHydrated } from "@/lib/hooks/useHydrated";
 import { useStoreSettings } from "@/lib/hooks/useSettings";
 import { estimateTotals } from "@/lib/pricing";
 import { orderNumber } from "@/lib/orders";
@@ -116,6 +117,8 @@ export default function CheckoutPage() {
   const { user, isAuthenticated } = useAuthStore();
   const settings = useStoreSettings();
   const createOrder = useCreateOrder();
+  // The cart and login come from the browser's storage: decide nothing until they're read.
+  const hydrated = useHydrated();
 
   const [placedOrder, setPlacedOrder] = useState<OrderRead | null>(null);
   const [form, setForm] = useState<ShippingForm>({
@@ -132,16 +135,16 @@ export default function CheckoutPage() {
   const estimate = estimateTotals(getTotalPrice(), settings);
 
   useEffect(() => {
-    if (placedOrder) return;
+    if (!hydrated || placedOrder) return;
     if (items.length === 0) {
       router.push("/shop");
     } else if (!isAuthenticated) {
       router.push("/auth/login?redirect=/checkout");
     }
-  }, [items.length, placedOrder, isAuthenticated, router]);
+  }, [hydrated, items.length, placedOrder, isAuthenticated, router]);
 
   if (placedOrder) return <OrderPlaced order={placedOrder} />;
-  if (items.length === 0 || !isAuthenticated) return null;
+  if (!hydrated || items.length === 0 || !isAuthenticated) return null;
 
   const update =
     (field: keyof ShippingForm) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
