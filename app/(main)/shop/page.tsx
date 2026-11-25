@@ -1,23 +1,21 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, useEffect, useMemo, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
-import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { Product } from "@/lib/store/cart";
-import { CategoryRead } from "@/lib/api/types";
 import { useProducts, useCategories } from "@/lib/hooks/useQueries";
 
 function ShopPageContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const categoryParam = searchParams.get("category");
 
-  const { data: products = [], isLoading: loading } = useProducts();
+  const { data: products, isLoading: loading, isError, refetch } = useProducts();
   const { data: categories = [] } = useCategories();
 
-  const [filteredProducts, setFilteredProducts] = useState<Product[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [priceRange, setPriceRange] = useState<string>("all");
@@ -27,19 +25,20 @@ function ShopPageContent() {
 
   const ITEMS_PER_PAGE = 10;
 
-  // Set category from URL param only once
+  // The URL (?category=<id>) decides the category, so links from the menu,
+  // the footer and product pages open the right list.
   useEffect(() => {
-    if (categoryParam) {
-      setSelectedCategory(categoryParam);
-    }
+    setSelectedCategory(categoryParam ?? "all");
   }, [categoryParam]);
 
-  // Apply filters
-  useEffect(() => {
-    // Skip filtering while loading to prevent infinite loop
-    if (loading || !products) return;
+  const chooseCategory = (id: string) => {
+    setSelectedCategory(id);
+    router.replace(id === "all" ? "/shop" : `/shop?category=${id}`, { scroll: false });
+  };
 
-    let result = [...products];
+  // Products are filtered by category id (each product stores its category's id).
+  const filteredProducts = useMemo<Product[]>(() => {
+    let result = [...(products ?? [])];
 
     // Category filter
     if (selectedCategory !== "all") {
@@ -76,8 +75,8 @@ function ShopPageContent() {
       result.sort((a, b) => b.price - a.price);
     }
 
-    setFilteredProducts(result);
-  }, [products, selectedCategory, priceRange, searchQuery, sortBy, loading]);
+    return result;
+  }, [products, selectedCategory, priceRange, searchQuery, sortBy]);
 
   // Reset to page 1 when filters change
   useEffect(() => {
@@ -89,6 +88,14 @@ function ShopPageContent() {
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
   const paginatedProducts = filteredProducts.slice(startIndex, endIndex);
+  const selectedCategoryName = categories.find((c) => c.id === selectedCategory)?.name;
+
+  const resetFilters = () => {
+    chooseCategory("all");
+    setPriceRange("all");
+    setSearchQuery("");
+    setSortBy("name");
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -96,16 +103,20 @@ function ShopPageContent() {
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-4">
-            Shop All Products
+            {selectedCategoryName ?? "All products"}
           </h1>
 
           {/* Search Bar */}
           <div className="flex gap-4">
             <div className="flex-1 relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" aria-hidden="true" />
+              <label htmlFor="product-search" className="sr-only">
+                Search products
+              </label>
               <input
-                type="text"
-                placeholder="Search products..."
+                id="product-search"
+                type="search"
+                placeholder="Search products"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
@@ -141,7 +152,7 @@ function ShopPageContent() {
                     name="category"
                     value="all"
                     checked={selectedCategory === "all"}
-                    onChange={(e) => setSelectedCategory(e.target.value)}
+                    onChange={() => chooseCategory("all")}
                     className="text-primary-600"
                   />
                   <span>All Products</span>
@@ -154,9 +165,9 @@ function ShopPageContent() {
                     <input
                       type="radio"
                       name="category"
-                      value={cat.name}
-                      checked={selectedCategory === cat.name}
-                      onChange={(e) => setSelectedCategory(e.target.value)}
+                      value={cat.id}
+                      checked={selectedCategory === cat.id}
+                      onChange={() => chooseCategory(cat.id)}
                       className="text-primary-600"
                     />
                     <span>{cat.name}</span>
@@ -220,14 +231,9 @@ function ShopPageContent() {
             <Button
               variant="outline"
               className="w-full"
-              onClick={() => {
-                setSelectedCategory("all");
-                setPriceRange("all");
-                setSearchQuery("");
-                setSortBy("name");
-              }}
+              onClick={resetFilters}
             >
-              Reset Filters
+              Reset filters
             </Button>
           </aside>
 
@@ -256,10 +262,25 @@ function ShopPageContent() {
                 <div className="inline-block w-12 h-12 border-4 border-primary-600 border-t-transparent rounded-full animate-spin"></div>
                 <p className="mt-4 text-gray-600">Loading products...</p>
               </div>
+            ) : isError ? (
+              <div className="text-center py-12 bg-white rounded-2xl">
+                <p className="text-gray-800 text-lg">We couldn&apos;t load the products right now.</p>
+                <Button variant="outline" className="mt-4" onClick={() => refetch()}>
+                  Try again
+                </Button>
+              </div>
             ) : filteredProducts.length === 0 ? (
-              <div className="text-center py-12 bg-white rounded-lg">
-                <p className="text-gray-600 text-lg">No products found</p>
-                <p className="text-gray-500 mt-2">Try adjusting your filters</p>
+              <div className="text-center py-12 bg-white rounded-2xl">
+                <p className="text-gray-800 text-lg">
+                  {searchQuery || priceRange !== "all"
+                    ? "No products match these filters."
+                    : selectedCategoryName
+                      ? `Nothing in ${selectedCategoryName} yet.`
+                      : "No products yet."}
+                </p>
+                <Button variant="outline" className="mt-4" onClick={resetFilters}>
+                  Show all products
+                </Button>
               </div>
             ) : (
               <>
@@ -270,7 +291,8 @@ function ShopPageContent() {
                 </div>
 
                 {/* Pagination */}
-                <div className="flex items-center justify-center gap-2 mt-8">
+                {totalPages > 1 && (
+                <nav aria-label="Pages" className="flex items-center justify-center gap-2 mt-8">
                   <button
                     onClick={() =>
                       setCurrentPage((prev) => Math.max(1, prev - 1))
@@ -308,7 +330,8 @@ function ShopPageContent() {
                   >
                     Next
                   </button>
-                </div>
+                </nav>
+                )}
               </>
             )}
           </div>

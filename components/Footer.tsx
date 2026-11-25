@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Facebook, Twitter, Instagram, Mail } from "lucide-react";
+import { FooterShopLinks } from "./FooterShopLinks";
 
 export function Footer() {
   return (
@@ -19,41 +20,8 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-white font-semibold mb-4">Quick Links</h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/shop"
-                  className="hover:text-primary-400 transition-colors"
-                >
-                  Shop All Products
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/shop?category=baby"
-                  className="hover:text-primary-400 transition-colors"
-                >
-                  Baby Wipes
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/shop?category=antibacterial"
-                  className="hover:text-primary-400 transition-colors"
-                >
-                  Antibacterial Wipes
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/shop?category=kitchen"
-                  className="hover:text-primary-400 transition-colors"
-                >
-                  Kitchen Wipes
-                </Link>
-              </li>
-            </ul>
+            <h3 className="text-white font-semibold mb-4">Shop</h3>
+            <FooterShopLinks />
           </div>
 
           {/* Customer Service */}
