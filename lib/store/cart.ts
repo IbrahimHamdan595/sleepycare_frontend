@@ -17,7 +17,8 @@ export interface CartItem extends Product {
 
 interface CartStore {
   items: CartItem[];
-  addItem: (product: Product) => void;
+  /** Adds one; returns false when no more are in stock. */
+  addItem: (product: Product) => boolean;
   removeItem: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
@@ -33,18 +34,21 @@ export const useCartStore = create<CartStore>()(
       addItem: (product: Product) => {
         const items = get().items;
         const existingItem = items.find((item) => item.id === product.id);
+        const inCart = existingItem?.quantity ?? 0;
+        if (inCart >= product.stock) return false;
 
         if (existingItem) {
           set({
             items: items.map((item) =>
               item.id === product.id
-                ? { ...item, quantity: item.quantity + 1 }
+                ? { ...item, stock: product.stock, quantity: item.quantity + 1 }
                 : item,
             ),
           });
         } else {
           set({ items: [...items, { ...product, quantity: 1 }] });
         }
+        return true;
       },
 
       removeItem: (productId: string) => {
@@ -55,9 +59,12 @@ export const useCartStore = create<CartStore>()(
         if (quantity <= 0) {
           get().removeItem(productId);
         } else {
+          // Never more than we know is in stock (the server checks again).
           set({
             items: get().items.map((item) =>
-              item.id === productId ? { ...item, quantity } : item,
+              item.id === productId
+                ? { ...item, quantity: Math.min(quantity, item.stock) }
+                : item,
             ),
           });
         }

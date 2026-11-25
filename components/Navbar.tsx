@@ -29,10 +29,9 @@ export function Navbar() {
   const { data: categories = [] } = useCategories();
   const userMenuRef = useRef<HTMLDivElement>(null);
   const categoriesRef = useRef<HTMLDivElement>(null);
-  const getTotalItems = useCartStore((state) => state.getTotalItems);
+  // Subscribe to the items themselves, so the badge updates the moment something is added.
+  const totalItems = useCartStore((state) => state.items.reduce((sum, item) => sum + item.quantity, 0));
   const { user, isAuthenticated, logout } = useAuth();
-
-  const totalItems = getTotalItems();
 
   // Close menus when clicking outside
   useEffect(() => {
