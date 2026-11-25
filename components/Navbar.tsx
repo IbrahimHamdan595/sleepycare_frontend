@@ -209,7 +209,7 @@ export function Navbar() {
                             <span>My Orders</span>
                           </Link>
                           <Link
-                            href="/profile?tab=settings"
+                            href="/profile"
                             onClick={() => setUserMenuOpen(false)}
                             className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center space-x-2"
                           >

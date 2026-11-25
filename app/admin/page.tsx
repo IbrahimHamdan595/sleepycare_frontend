@@ -21,7 +21,10 @@ export default function AdminDashboard() {
           adminUsersApi.getAll(),
         ]);
 
-        const revenue = orders.reduce((sum, order) => sum + order.total_amount, 0);
+        // Cancelled orders were never paid.
+        const revenue = orders
+          .filter((order) => order.status !== 'cancelled')
+          .reduce((sum, order) => sum + order.total_amount, 0);
 
         setStats({
           totalProducts: products.length,
