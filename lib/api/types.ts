@@ -79,10 +79,10 @@ export interface CategoryUpdate {
 }
 
 // Order Types
+// Prices are set by the server from its own product list.
 export interface OrderItemCreate {
   product_id: string;
-  quantity: number; // Must be >= 1
-  unit_price: number; // Must be >= 0
+  quantity: number; // 1 to 10,000
 }
 
 export interface OrderItemRead {
@@ -104,6 +104,8 @@ export interface ShippingInfo {
 
 export interface OrderCreate {
   items: OrderItemCreate[];
+  shipping: ShippingInfo;
+  payment_method: 'cash_on_delivery';
 }
 
 export interface OrderRead {

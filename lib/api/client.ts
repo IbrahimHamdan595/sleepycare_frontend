@@ -1,8 +1,12 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://sleepycare-backend.onrender.com";
 
 export interface ApiError {
-  detail: string;
+  /** A message, or a list of messages for form validation errors. */
+  detail: string | string[];
 }
+
+const messageFrom = (error: ApiError, status: number) =>
+  Array.isArray(error.detail) ? error.detail.join(". ") : error.detail || `HTTP ${status}`;
 
 // Token expiry handling callback
 let onTokenExpired: (() => void) | null = null;
@@ -83,7 +87,7 @@ class ApiClient {
         detail: "An error occurred",
       }));
       console.error("API Error:", error);
-      throw new Error(error.detail || `HTTP ${response.status}`);
+      throw new Error(messageFrom(error, response.status));
     }
 
     // Handle 204 No Content
@@ -154,7 +158,7 @@ class ApiClient {
       const error: ApiError = await response.json().catch(() => ({
         detail: "An error occurred",
       }));
-      throw new Error(error.detail || `HTTP ${response.status}`);
+      throw new Error(messageFrom(error, response.status));
     }
 
     return response.json();
@@ -178,7 +182,7 @@ class ApiClient {
       const error: ApiError = await response.json().catch(() => ({
         detail: "An error occurred",
       }));
-      throw new Error(error.detail || `HTTP ${response.status}`);
+      throw new Error(messageFrom(error, response.status));
     }
 
     return response.json();

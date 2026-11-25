@@ -14,13 +14,12 @@ import {
   TokenResponse,
   ForgotPasswordRequest,
   ResetPasswordRequest,
-  TransactionCreate,
-  TransactionRead,
   PartnerRead,
   PartnerCreate,
   PartnerUpdate,
 } from "./types";
 import { Product } from "../store/cart";
+import type { StoreSettings } from "../pricing";
 
 // Export apiClient for use in other modules
 export { apiClient };
@@ -148,16 +147,10 @@ export const ordersApi = {
   },
 };
 
-// Transactions API
-export const transactionsApi = {
-  create: async (
-    transactionData: TransactionCreate,
-  ): Promise<TransactionRead> => {
-    return apiClient.post<TransactionRead>("/transactions", transactionData);
-  },
-
-  getByOrderId: async (orderId: string): Promise<TransactionRead[]> => {
-    return apiClient.get<TransactionRead[]>(`/transactions/order/${orderId}`);
+// Store settings (delivery fee and tax), set by the admin
+export const settingsApi = {
+  get: async (): Promise<StoreSettings> => {
+    return apiClient.get<StoreSettings>("/settings");
   },
 };
 

@@ -191,7 +191,10 @@ export const useCreateOrder = () => {
   return useMutation({
     mutationFn: (data: OrderCreate) => ordersApi.create(data),
     onSuccess: () => {
+      // The order list changed, and so did the stock of what was bought.
       queryClient.invalidateQueries({ queryKey: ['orders'] });
+      queryClient.invalidateQueries({ queryKey: ['admin', 'orders'] });
+      queryClient.invalidateQueries({ queryKey: ['products'] });
     },
   });
 };
