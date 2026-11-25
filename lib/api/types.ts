@@ -87,8 +87,19 @@ export interface OrderItemCreate {
 
 export interface OrderItemRead {
   product_id: string;
+  /** The name when it was bought; null on orders placed before names were saved. */
+  product_name: string | null;
   quantity: number;
   unit_price: number;
+}
+
+export interface ShippingInfo {
+  full_name: string;
+  phone: string;
+  address: string;
+  city: string;
+  governorate: string;
+  notes?: string | null;
 }
 
 export interface OrderCreate {
@@ -99,9 +110,18 @@ export interface OrderRead {
   id: string;
   user_id: string;
   status: string;
+  subtotal: number;
+  delivery_fee: number;
+  tax: number;
+  /** What the customer pays the courier. */
   total_amount: number;
+  payment_method: string;
+  /** Null on orders placed before addresses were saved. */
+  shipping: ShippingInfo | null;
   created_at: string; // ISO 8601 datetime string
   items: OrderItemRead[];
+  /** Only in admin responses. */
+  customer?: { name: string; email: string };
 }
 
 export interface OrderUpdate {

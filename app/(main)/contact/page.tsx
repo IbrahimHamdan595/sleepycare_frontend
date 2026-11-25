@@ -37,17 +37,22 @@ export default function ContactPage() {
     setSubmitStatus("idle");
     setErrorMessage("");
 
+    // The hidden "website" field is only ever filled in by bots.
+    const website =
+      (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, website }),
       });
 
       if (!response.ok) {
-        throw new Error("Failed to send message");
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || "We couldn't send your message. Please try again.");
       }
 
       setSubmitStatus("success");
@@ -111,6 +116,11 @@ export default function ContactPage() {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Hidden from people; bots that fill it in are ignored. */}
+              <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+                <label htmlFor="website">Leave this empty</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label
