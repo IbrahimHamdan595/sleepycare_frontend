@@ -154,6 +154,12 @@ export const settingsApi = {
   },
 };
 
+/** A chosen logo file (data: URL) is uploaded; a typed emoji or link is sent as text. */
+const appendPartnerIcon = (formData: FormData, icon?: string | null) => {
+  if (!icon) return;
+  formData.append(icon.startsWith("data:") ? "icon_base64" : "icon", icon);
+};
+
 // Admin Categories API
 export const adminCategoriesApi = {
   create: async (categoryData: CategoryCreate): Promise<CategoryRead> => {
@@ -162,17 +168,8 @@ export const adminCategoriesApi = {
     if (categoryData.description) {
       formData.append("description", categoryData.description);
     }
-    if (categoryData.icon) {
-      // Check if icon is a base64 string
-      if (
-        typeof categoryData.icon === "string" &&
-        categoryData.icon.startsWith("data:")
-      ) {
-        formData.append("icon_base64", categoryData.icon);
-      } else if (typeof categoryData.icon === "string") {
-        formData.append("icon_base64", categoryData.icon);
-      }
-    }
+    // Only a newly chosen image (a data: URL) is sent; the current icon stays as it is.
+    if (categoryData.icon?.startsWith("data:")) formData.append("icon_base64", categoryData.icon);
 
     return apiClient.postForm<CategoryRead>("/admin/categories", formData);
   },
@@ -188,17 +185,8 @@ export const adminCategoriesApi = {
     if (categoryData.description !== undefined) {
       formData.append("description", categoryData.description || "");
     }
-    if (categoryData.icon) {
-      // Check if icon is a base64 string
-      if (
-        typeof categoryData.icon === "string" &&
-        categoryData.icon.startsWith("data:")
-      ) {
-        formData.append("icon_base64", categoryData.icon);
-      } else if (typeof categoryData.icon === "string") {
-        formData.append("icon_base64", categoryData.icon);
-      }
-    }
+    // Only a newly chosen image (a data: URL) is sent; the current icon stays as it is.
+    if (categoryData.icon?.startsWith("data:")) formData.append("icon_base64", categoryData.icon);
 
     return apiClient.putForm<CategoryRead>(`/admin/categories/${id}`, formData);
   },
@@ -318,6 +306,13 @@ export const adminUsersApi = {
   },
 };
 
+// Admin store settings (delivery fee and tax)
+export const adminSettingsApi = {
+  update: async (settings: StoreSettings): Promise<StoreSettings> => {
+    return apiClient.put<StoreSettings>("/admin/settings", settings);
+  },
+};
+
 // Public Partners API
 export const partnersApi = {
   getAll: async (): Promise<PartnerRead[]> => {
@@ -342,17 +337,7 @@ export const adminPartnersApi = {
   create: async (partnerData: PartnerCreate): Promise<PartnerRead> => {
     const formData = new FormData();
     formData.append("name", partnerData.name);
-    if (partnerData.icon) {
-      // Check if icon is a base64 string
-      if (
-        typeof partnerData.icon === "string" &&
-        partnerData.icon.startsWith("data:")
-      ) {
-        formData.append("icon_base64", partnerData.icon);
-      } else if (typeof partnerData.icon === "string") {
-        formData.append("icon_base64", partnerData.icon);
-      }
-    }
+    appendPartnerIcon(formData, partnerData.icon);
 
     return apiClient.postForm<PartnerRead>("/admin/partners", formData);
   },
@@ -365,17 +350,7 @@ export const adminPartnersApi = {
     if (partnerData.name) {
       formData.append("name", partnerData.name);
     }
-    if (partnerData.icon) {
-      // Check if icon is a base64 string
-      if (
-        typeof partnerData.icon === "string" &&
-        partnerData.icon.startsWith("data:")
-      ) {
-        formData.append("icon_base64", partnerData.icon);
-      } else if (typeof partnerData.icon === "string") {
-        formData.append("icon_base64", partnerData.icon);
-      }
-    }
+    appendPartnerIcon(formData, partnerData.icon);
 
     return apiClient.putForm<PartnerRead>(`/admin/partners/${id}`, formData);
   },

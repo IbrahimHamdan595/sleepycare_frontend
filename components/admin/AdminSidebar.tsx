@@ -12,6 +12,7 @@ import {
   X,
   FolderTree,
   Store,
+  Settings,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '@/lib/hooks/useAuth';
@@ -46,6 +47,11 @@ const menuItems = [
     name: 'Users',
     href: '/admin/users',
     icon: Users,
+  },
+  {
+    name: 'Delivery & tax',
+    href: '/admin/settings',
+    icon: Settings,
   },
 ];
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Edit, Trash2, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { PartnerLogo } from "@/components/PartnerLogo";
 import {
   usePartners,
   useCreatePartner,
@@ -150,19 +151,7 @@ export default function AdminPartnersPage() {
             >
               <div className="text-center mb-4">
                 <div className="flex justify-center items-center mb-3 h-20">
-                  {partner.icon ? (
-                    <img
-                      src={partner.icon}
-                      alt={partner.name}
-                      className="max-h-full max-w-full object-contain"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                          "https://unsplash.com/photos/waterfall-cascading-down-a-rocky-cliff-surrounded-by-trees-6gIJTcCZb28";
-                      }}
-                    />
-                  ) : (
-                    <div className="text-4xl text-gray-400">🏢</div>
-                  )}
+                  <PartnerLogo icon={partner.icon} name={partner.name} size="max-h-20" />
                 </div>
                 <h3 className="font-semibold text-gray-900 text-lg">
                   {partner.name}
@@ -227,28 +216,28 @@ export default function AdminPartnersPage() {
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"
                     />
                     <div className="text-center text-sm text-gray-500">or</div>
+                    <label htmlFor="partner-icon-text" className="sr-only">
+                      Logo link or emoji
+                    </label>
                     <input
-                      type="url"
-                      value={formData.icon}
+                      id="partner-icon-text"
+                      type="text"
+                      value={formData.icon.startsWith("data:") ? "" : formData.icon}
                       onChange={(e) => {
                         setFormData({ ...formData, icon: e.target.value });
                         setLogoPreview(e.target.value);
                       }}
-                      placeholder="Enter image URL"
+                      placeholder="A logo link (https://...) or an emoji"
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
                     />
                     {logoPreview && (
-                      <div className="mt-2 flex justify-center">
-                        <img
-                          src={logoPreview}
-                          alt="Logo preview"
-                          className="w-32 h-32 object-contain rounded-lg border border-gray-300 bg-white p-2"
-                        />
+                      <div className="mt-2 flex justify-center rounded-lg border border-gray-300 bg-white p-2">
+                        <PartnerLogo icon={logoPreview} name={formData.name || "Partner"} size="h-28" />
                       </div>
                     )}
                   </div>
                   <p className="text-xs text-gray-500 mt-1">
-                    Upload an image or enter the URL of the partner's logo
+                    Upload a logo, or type a link to one, or an emoji.
                   </p>
                 </div>
                 <div className="flex justify-end space-x-3 pt-4">
