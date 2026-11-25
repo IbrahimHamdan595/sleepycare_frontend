@@ -9,7 +9,6 @@ import {
   adminOrdersApi,
   adminUsersApi,
   adminPartnersApi,
-  authApi,
 } from '../api/api';
 import type {
   ProductCreate,
@@ -20,7 +19,6 @@ import type {
   OrderUpdate,
   PartnerCreate,
   PartnerUpdate,
-  UserCreate,
 } from '../api/types';
 
 // ============================================
@@ -40,14 +38,6 @@ export const useProduct = (id: string) => {
     queryKey: ['products', id],
     queryFn: () => productsApi.getById(id),
     enabled: !!id,
-  });
-};
-
-export const useProductsByCategory = (categoryId: string) => {
-  return useQuery({
-    queryKey: ['products', 'category', categoryId],
-    queryFn: () => productsApi.getByCategory(categoryId),
-    enabled: !!categoryId,
   });
 };
 
@@ -120,14 +110,6 @@ export const useCategories = () => {
   });
 };
 
-export const useCategory = (id: string) => {
-  return useQuery({
-    queryKey: ['categories', id],
-    queryFn: () => categoriesApi.getById(id),
-    enabled: !!id,
-  });
-};
-
 // ============================================
 // ADMIN CATEGORIES
 // ============================================
@@ -177,14 +159,6 @@ export const useOrders = () => {
   });
 };
 
-export const useOrder = (id: string) => {
-  return useQuery({
-    queryKey: ['orders', id],
-    queryFn: () => ordersApi.getById(id),
-    enabled: !!id,
-  });
-};
-
 export const useCreateOrder = () => {
   const queryClient = useQueryClient();
 
@@ -207,14 +181,6 @@ export const useAdminOrders = () => {
   return useQuery({
     queryKey: ['admin', 'orders'],
     queryFn: () => adminOrdersApi.getAll(),
-  });
-};
-
-export const useAdminOrder = (id: string) => {
-  return useQuery({
-    queryKey: ['admin', 'orders', id],
-    queryFn: () => adminOrdersApi.getById(id),
-    enabled: !!id,
   });
 };
 
@@ -242,22 +208,6 @@ export const useAdminUsers = () => {
   });
 };
 
-export const useAdminUser = (id: string) => {
-  return useQuery({
-    queryKey: ['admin', 'users', id],
-    queryFn: () => adminUsersApi.getById(id),
-    enabled: !!id,
-  });
-};
-
-export const useUserOrdersCount = (id: string) => {
-  return useQuery({
-    queryKey: ['admin', 'users', id, 'orders-count'],
-    queryFn: () => adminUsersApi.getOrdersCount(id),
-    enabled: !!id,
-  });
-};
-
 // ============================================
 // PARTNERS (Public)
 // ============================================
@@ -267,14 +217,6 @@ export const usePartners = () => {
     queryKey: ['partners'],
     queryFn: () => partnersApi.getAll(),
     staleTime: 15 * 60 * 1000, // 15 minutes - partners rarely change
-  });
-};
-
-export const usePartner = (id: string) => {
-  return useQuery({
-    queryKey: ['partners', id],
-    queryFn: () => partnersApi.getById(id),
-    enabled: !!id,
   });
 };
 
@@ -316,33 +258,3 @@ export const useDeletePartner = () => {
 // AUTH
 // ============================================
 
-export const useCurrentUser = () => {
-  return useQuery({
-    queryKey: ['auth', 'current-user'],
-    queryFn: () => authApi.getCurrentUser(),
-    retry: false,
-  });
-};
-
-export const useLogin = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: ({ email, password }: { email: string; password: string }) =>
-      authApi.login(email, password),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['auth', 'current-user'] });
-    },
-  });
-};
-
-export const useRegister = () => {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: (data: UserCreate) => authApi.register(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['auth', 'current-user'] });
-    },
-  });
-};

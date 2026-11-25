@@ -130,29 +130,6 @@ export interface OrderUpdate {
   status?: string;
 }
 
-// Cart Types (for frontend use)
-export interface CartItem {
-  product_id: string;
-  quantity: number;
-}
-
-// Transaction Types
-export interface TransactionCreate {
-  order_id: string;
-  amount: number;
-  payment_method: string;
-  status?: string;
-}
-
-export interface TransactionRead {
-  id: string;
-  order_id: string;
-  amount: number;
-  payment_method: string;
-  status: string;
-  created_at: string;
-}
-
 // Partner Types
 export interface PartnerRead {
   id: string;
@@ -170,16 +147,4 @@ export interface PartnerCreate {
 export interface PartnerUpdate {
   name?: string | null;
   icon?: string | null;
-}
-
-// Upload Types
-export interface PresignedUrlRequest {
-  filename: string;
-  content_type: string;
-}
-
-export interface PresignedUrlResponse {
-  upload_url: string;
-  file_url: string;
-  key: string;
 }

@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Lock, ArrowLeft, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { authApi } from "@/lib/api/api";
 
 function ResetPasswordForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams.get("token");
 
@@ -46,35 +46,14 @@ function ResetPasswordForm() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${
-          process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
-        }/auth/reset-password`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            token,
-            new_password: password,
-          }),
-        }
-      );
-
-      if (response.ok || response.status === 204) {
-        setSuccess(true);
-        // Redirect to login after 3 seconds
-        setTimeout(() => {
-          router.push("/auth/login");
-        }, 3000);
-      } else {
-        const data = await response.json();
-        setError(
-          data.detail || "Failed to reset password. The link may have expired."
-        );
-      }
+      await authApi.resetPassword({ token, new_password: password });
+      setSuccess(true);
     } catch (error) {
-      console.error("Reset password error:", error);
-      setError("An error occurred. Please try again.");
+      setError(
+        error instanceof Error && error.message
+          ? `${error.message}. The link may have expired: ask for a new one.`
+          : "We couldn't reset your password. Please try again."
+      );
     } finally {
       setLoading(false);
     }

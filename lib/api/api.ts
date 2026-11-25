@@ -88,36 +88,10 @@ export const productsApi = {
     }
   },
 
-  getByCategory: async (categoryId: string): Promise<Product[]> => {
-    const products = await apiClient.get<ProductRead[]>(
-      `/products/category/${categoryId}`,
-    );
-    return products.map(toFrontendProduct);
-  },
-
-  search: async (query: string): Promise<Product[]> => {
-    // If backend doesn't have search endpoint, do client-side filtering
-    const allProducts = await productsApi.getAll();
-    const lowerQuery = query.toLowerCase();
-    return allProducts.filter(
-      (p) =>
-        p.name.toLowerCase().includes(lowerQuery) ||
-        p.description.toLowerCase().includes(lowerQuery),
-    );
-  },
-
   getBestSellers: async (): Promise<Product[]> => {
     // Get all products and return first 4 (or implement proper best sellers logic)
     const products = await productsApi.getAll();
     return products.slice(0, 4);
-  },
-
-  getRelated: async (productId: string): Promise<Product[]> => {
-    const product = await productsApi.getById(productId);
-    if (!product || !product.category) return [];
-
-    const categoryProducts = await productsApi.getByCategory(product.category);
-    return categoryProducts.filter((p) => p.id !== productId).slice(0, 4);
   },
 };
 
@@ -126,20 +100,12 @@ export const categoriesApi = {
   getAll: async (): Promise<CategoryRead[]> => {
     return apiClient.get<CategoryRead[]>("/categories");
   },
-
-  getById: async (id: string): Promise<CategoryRead> => {
-    return apiClient.get<CategoryRead>(`/categories/${id}`);
-  },
 };
 
 // Orders API
 export const ordersApi = {
   getAll: async (): Promise<OrderRead[]> => {
     return apiClient.get<OrderRead[]>("/orders");
-  },
-
-  getById: async (id: string): Promise<OrderRead> => {
-    return apiClient.get<OrderRead>(`/orders/${id}`);
   },
 
   create: async (orderData: OrderCreate): Promise<OrderRead> => {
@@ -193,22 +159,6 @@ export const adminCategoriesApi = {
 
   delete: async (id: string): Promise<void> => {
     await apiClient.delete<void>(`/admin/categories/${id}`);
-  },
-};
-
-// Upload API - Upload through backend to R2
-export const uploadApi = {
-  uploadToR2: async (file: File): Promise<string> => {
-    const formData = new FormData();
-    formData.append("file", file);
-
-    // Upload through backend (avoids CORS issues with direct R2 upload)
-    const response = await apiClient.postForm<{ file_url: string }>(
-      "/admin/upload/image",
-      formData,
-    );
-
-    return response.file_url;
   },
 };
 
@@ -278,10 +228,6 @@ export const adminOrdersApi = {
     return apiClient.get<OrderRead[]>("/admin/orders");
   },
 
-  getById: async (id: string): Promise<OrderRead> => {
-    return apiClient.get<OrderRead>(`/admin/orders/${id}`);
-  },
-
   update: async (id: string, orderData: OrderUpdate): Promise<OrderRead> => {
     return apiClient.put<OrderRead>(`/admin/orders/${id}`, orderData);
   },
@@ -291,18 +237,6 @@ export const adminOrdersApi = {
 export const adminUsersApi = {
   getAll: async (): Promise<UserRead[]> => {
     return apiClient.get<UserRead[]>("/admin/users");
-  },
-
-  getById: async (id: string): Promise<UserRead> => {
-    return apiClient.get<UserRead>(`/admin/users/${id}`);
-  },
-
-  getOrdersCount: async (
-    id: string,
-  ): Promise<{ user_id: string; orders_count: number }> => {
-    return apiClient.get<{ user_id: string; orders_count: number }>(
-      `/admin/users/${id}/orders-count`,
-    );
   },
 };
 
@@ -318,22 +252,10 @@ export const partnersApi = {
   getAll: async (): Promise<PartnerRead[]> => {
     return apiClient.get<PartnerRead[]>("/partners");
   },
-
-  getById: async (id: string): Promise<PartnerRead> => {
-    return apiClient.get<PartnerRead>(`/partners/${id}`);
-  },
 };
 
 // Admin Partners API
 export const adminPartnersApi = {
-  getAll: async (): Promise<PartnerRead[]> => {
-    return apiClient.get<PartnerRead[]>("/admin/partners");
-  },
-
-  getById: async (id: string): Promise<PartnerRead> => {
-    return apiClient.get<PartnerRead>(`/admin/partners/${id}`);
-  },
-
   create: async (partnerData: PartnerCreate): Promise<PartnerRead> => {
     const formData = new FormData();
     formData.append("name", partnerData.name);
@@ -357,49 +279,5 @@ export const adminPartnersApi = {
 
   delete: async (id: string): Promise<void> => {
     return apiClient.delete(`/admin/partners/${id}`);
-  },
-};
-
-// Users API (for backward compatibility with existing code)
-export const usersApi = {
-  getAll: async (): Promise<UserRead[]> => {
-    // This would need an admin endpoint in the backend
-    return [];
-  },
-
-  login: async (email: string, password: string) => {
-    const response = await authApi.login(email, password);
-    const user = await authApi.getCurrentUser();
-    return {
-      success: true,
-      user,
-      token: response.access_token,
-    };
-  },
-
-  register: async (userData: UserCreate) => {
-    const response = await authApi.register(userData);
-    const user = await authApi.getCurrentUser();
-    return {
-      success: true,
-      user,
-      token: response.access_token,
-    };
-  },
-
-  adminLogin: async (email: string, password: string) => {
-    const response = await authApi.login(email, password);
-    const user = await authApi.getCurrentUser();
-
-    if (user.role !== "admin") {
-      authApi.logout();
-      throw new Error("Unauthorized: Admin access required");
-    }
-
-    return {
-      success: true,
-      user,
-      token: response.access_token,
-    };
   },
 };
