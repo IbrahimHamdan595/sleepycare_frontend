@@ -33,15 +33,15 @@ export default function ProfilePage() {
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-3xl mx-auto px-4 py-10 space-y-6">
         <section className="bg-white rounded-2xl shadow-sm p-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 bg-primary-100 rounded-full flex items-center justify-center">
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="w-14 h-14 shrink-0 bg-primary-100 rounded-full flex items-center justify-center">
               <User className="w-7 h-7 text-primary-700" aria-hidden="true" />
             </div>
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">{user.name}</h1>
+            <div className="min-w-0">
+              <h1 className="text-2xl font-bold text-gray-900 break-words">{user.name}</h1>
               <p className="text-gray-700 flex items-center gap-1">
-                <Mail className="w-4 h-4" aria-hidden="true" />
-                {user.email}
+                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span className="break-all">{user.email}</span>
               </p>
             </div>
           </div>
