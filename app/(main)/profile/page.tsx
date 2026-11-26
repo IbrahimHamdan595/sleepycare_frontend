@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronRight, LogOut, Mail, Package, User } from "lucide-react";
 import { useOrders } from "@/lib/hooks/useQueries";
 import { useAuth } from "@/lib/hooks/useAuth";
+import { useRequireSignIn } from "@/lib/hooks/useRequireSignIn";
 import { Button } from "@/components/ui/Button";
 import { orderNumber, statusLabel } from "@/lib/orders";
 
@@ -14,16 +14,11 @@ import { orderNumber, statusLabel } from "@/lib/orders";
 // back when the backend supports them; until then nothing here pretends to.)
 export default function ProfilePage() {
   const router = useRouter();
-  const { user, isAuthenticated, logout } = useAuth();
+  const signedIn = useRequireSignIn("/profile");
+  const { user, logout } = useAuth();
   const { data: orders = [] } = useOrders();
 
-  useEffect(() => {
-    if (!isAuthenticated) {
-      router.push("/auth/login?redirect=/profile");
-    }
-  }, [isAuthenticated, router]);
-
-  if (!isAuthenticated || !user) {
+  if (!signedIn || !user) {
     return (
       <div className="flex justify-center items-center min-h-[400px]" role="status">
         <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-700" aria-hidden="true" />

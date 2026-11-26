@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useAuthStore } from '../store/auth';
 import {
   productsApi,
   categoriesApi,
@@ -153,9 +154,12 @@ export const useDeleteCategory = () => {
 // ============================================
 
 export const useOrders = () => {
+  // Only a signed-in shopper has orders; asking without a login is a 401.
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   return useQuery({
     queryKey: ['orders'],
     queryFn: () => ordersApi.getAll(),
+    enabled: isAuthenticated,
   });
 };
 

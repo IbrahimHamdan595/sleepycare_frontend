@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Package } from "lucide-react";
 import { useOrders, useProducts } from "@/lib/hooks/useQueries";
+import { useRequireSignIn } from "@/lib/hooks/useRequireSignIn";
 import { formatPrice } from "@/lib/utils";
 import type { OrderRead } from "@/lib/api/types";
 import { STATUS_LABELS, TRACKER_STEPS, orderNumber, statusLabel, statusStep, statusStyle } from "@/lib/orders";
@@ -135,6 +136,7 @@ function OrderCard({ order, nameOf }: { order: OrderRead; nameOf: (id: string, s
 }
 
 export default function OrdersPage() {
+  const signedIn = useRequireSignIn("/orders");
   const { data: orders = [], isLoading, isError, refetch } = useOrders();
   const { data: products = [] } = useProducts();
 
@@ -143,6 +145,15 @@ export default function OrdersPage() {
     saved ?? products.find((p) => p.id === id)?.name ?? "A product no longer sold";
 
   const newestFirst = [...orders].sort((a, b) => b.created_at.localeCompare(a.created_at));
+
+  if (!signedIn) {
+    return (
+      <div className="flex justify-center items-center min-h-[400px]" role="status">
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary-700" aria-hidden="true" />
+        <span className="sr-only">Loading your orders</span>
+      </div>
+    );
+  }
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
