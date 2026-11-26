@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { authApi } from '@/lib/api/api';
 import { useAuthStore } from '@/lib/store/auth';
 import { safeRedirect } from '@/lib/safeRedirect';
+import { useHydrated } from '@/lib/hooks/useHydrated';
 
 const inputClass =
   'w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg placeholder:text-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none';
@@ -28,6 +29,8 @@ export default function RegisterPage() {
   const [formData, setFormData] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  // Read ?redirect= only after the first render (see the login page).
+  const redirect = useHydrated() ? redirectParam() : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +55,7 @@ export default function RegisterPage() {
     }
   };
 
-  const loginHref = redirectParam() ? `/auth/login?redirect=${encodeURIComponent(redirectParam()!)}` : '/auth/login';
+  const loginHref = redirect ? `/auth/login?redirect=${encodeURIComponent(redirect)}` : '/auth/login';
 
   return (
     <div className="w-full max-w-md">
