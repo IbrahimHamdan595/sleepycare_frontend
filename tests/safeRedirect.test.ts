@@ -13,6 +13,13 @@ describe('safeRedirect', () => {
     }
   });
 
+  it('refuses tab and newline tricks that browsers turn into another site', () => {
+    // Browsers drop tabs and newlines from URLs, so "/\t/evil.test" becomes "//evil.test".
+    for (const value of ['/\t/evil.test', '/\n/evil.test', '/\r\n/evil.test', '/\t\\evil.test']) {
+      expect(safeRedirect(value)).toBe('/shop');
+    }
+  });
+
   it('uses the fallback when nothing is given', () => {
     expect(safeRedirect(null)).toBe('/shop');
     expect(safeRedirect(null, '/admin')).toBe('/admin');
