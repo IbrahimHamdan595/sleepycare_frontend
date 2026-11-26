@@ -5,12 +5,19 @@ import Image from "next/image";
 import { Leaf, Shield, Heart, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/ProductCard";
-import { InstagramEmbed } from "react-social-media-embed";
+import dynamic from "next/dynamic";
 import {
   useBestSellers,
   useCategories,
   usePartners,
 } from "@/lib/hooks/useQueries";
+
+// The embed gives itself a random id, so the server and the browser would
+// disagree (a hydration error). It only works in the browser anyway.
+const InstagramEmbed = dynamic(
+  () => import("react-social-media-embed").then((m) => m.InstagramEmbed),
+  { ssr: false }
+);
 import {
   AnimatedHero,
   AnimatedSection,
