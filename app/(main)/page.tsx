@@ -95,9 +95,10 @@ export default function HomePage() {
         </div>
         <AnimatedHero>
           <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div className="relative flex items-center justify-center">
+            {/* On phones the badges sit in the space above and below the headline, never on it. */}
+            <div className="relative flex items-center justify-center py-20 sm:py-0">
               {/* Decorative Badges - positioned around text */}
-              <div className="absolute -top-8 -left-20 md:-top-12 md:-left-32 z-20 animate-bounce-slow">
+              <div className="absolute top-0 left-0 sm:-top-8 sm:-left-20 md:-top-12 md:-left-32 z-20 animate-bounce-slow">
                 <div className="bg-purple-200 rounded-full p-3 md:p-4 border-4 border-purple-400 shadow-lg rotate-12">
                   <div className="text-center">
                     <p className="text-purple-800 font-bold text-[10px] md:text-xs">
@@ -111,7 +112,7 @@ export default function HomePage() {
               </div>
 
               <div
-                className="absolute -top-8 -right-20 md:-top-12 md:-right-32 z-20 animate-bounce-slow"
+                className="absolute top-0 right-0 sm:-top-8 sm:-right-20 md:-top-12 md:-right-32 z-20 animate-bounce-slow"
                 style={{ animationDelay: "0.2s" }}
               >
                 <div className="bg-primary-200 rounded-full p-3 md:p-4 border-4 border-primary-400 shadow-lg -rotate-12">
@@ -127,7 +128,7 @@ export default function HomePage() {
               </div>
 
               <div
-                className="absolute -bottom-8 -left-16 md:-bottom-12 md:-left-28 z-20 animate-bounce-slow"
+                className="absolute bottom-0 left-0 sm:-bottom-8 sm:-left-16 md:-bottom-12 md:-left-28 z-20 animate-bounce-slow"
                 style={{ animationDelay: "0.4s" }}
               >
                 <div className="bg-pink-200 rounded-3xl px-4 py-2 md:px-6 md:py-3 border-4 border-pink-400 shadow-lg -rotate-6">
@@ -140,7 +141,7 @@ export default function HomePage() {
               </div>
 
               <div
-                className="absolute -bottom-8 -right-16 md:-bottom-12 md:-right-28 z-20 animate-bounce-slow"
+                className="absolute bottom-0 right-0 sm:-bottom-8 sm:-right-16 md:-bottom-12 md:-right-28 z-20 animate-bounce-slow"
                 style={{ animationDelay: "0.6s" }}
               >
                 <div className="bg-cyan-200 rounded-3xl px-4 py-2 md:px-6 md:py-3 border-4 border-cyan-400 shadow-lg rotate-6">
