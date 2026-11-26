@@ -231,7 +231,8 @@ export default function AdminOrdersPage() {
       </div>
 
       <div className="bg-white rounded-2xl shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
+        {/* relative: keeps the hidden "Details" label inside the scroll box, so the page itself never scrolls sideways */}
+        <div className="relative overflow-x-auto">
           <table className="w-full min-w-[640px]">
             <thead className="bg-gray-50 border-b">
               <tr className="text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
