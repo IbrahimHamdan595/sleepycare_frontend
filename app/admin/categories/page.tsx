@@ -119,6 +119,7 @@ export default function AdminCategoriesPage() {
           <input
             type="text"
             placeholder="Search categories..."
+            aria-label="Search categories"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
@@ -164,20 +165,24 @@ export default function AdminCategoriesPage() {
                 {category.description && (
                   <p className="text-sm text-gray-500 mt-2">{category.description}</p>
                 )}
-                <p className="text-xs text-gray-400 mt-1">ID: {category.id.substring(0, 8)}...</p>
+                <p className="text-xs text-gray-500 mt-1">ID: {category.id.substring(0, 8)}...</p>
               </div>
               <div className="flex justify-center space-x-2 pt-4 border-t">
                 <button
                   onClick={() => handleEdit(category)}
+                  type="button"
+                  aria-label={`Edit ${category.name}`}
                   className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                 >
-                  <Edit className="w-4 h-4" />
+                  <Edit className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <button
                   onClick={() => handleDelete(category.id)}
+                  type="button"
+                  aria-label={`Delete ${category.name}`}
                   className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -199,10 +204,11 @@ export default function AdminCategoriesPage() {
               </h2>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="category-category-name" className="block text-sm font-medium text-gray-700 mb-2">
                     Category Name
                   </label>
                   <input
+                    id="category-category-name"
                     type="text"
                     value={formData.name}
                     onChange={(e) =>
@@ -214,11 +220,12 @@ export default function AdminCategoriesPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="category-icon-emoji-or-image" className="block text-sm font-medium text-gray-700 mb-2">
                     Icon (Emoji or Image)
                   </label>
                   <div className="space-y-3">
                     <input
+                      id="category-icon-emoji-or-image"
                       type="file"
                       accept="image/*"
                       onChange={handleIconChange}
@@ -233,6 +240,7 @@ export default function AdminCategoriesPage() {
                         setIconPreview(e.target.value);
                       }}
                       placeholder="Enter emoji (🧼) or image URL"
+                      aria-label="Icon as an emoji or image link"
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
                     />
                     {iconPreview && (
@@ -254,10 +262,11 @@ export default function AdminCategoriesPage() {
                   </p>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="category-description-optional" className="block text-sm font-medium text-gray-700 mb-2">
                     Description (Optional)
                   </label>
                   <textarea
+                    id="category-description-optional"
                     value={formData.description}
                     onChange={(e) =>
                       setFormData({ ...formData, description: e.target.value })

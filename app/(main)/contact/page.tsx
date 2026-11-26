@@ -1,7 +1,9 @@
 "use client";
 
-import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import Link from "next/link";
+import { Mail, Phone, MapPin, Package, Send } from "lucide-react";
+import { Button, buttonStyles } from "@/components/ui/Button";
+import { CTASection } from "@/components/CTASection";
 import { useState } from "react";
 
 export default function ContactPage() {
@@ -77,16 +79,16 @@ export default function ContactPage() {
     }
   };
   return (
-    <div className="min-h-screen bg-gray-50 py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="bg-gray-50">
+      <div className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl lg:text-5xl font-pacifico text-gray-900 mb-4">
             Get in Touch
           </h1>
-          <p className="text-xl text-gray-600">
-            We'd love to hear from you. Send us a message and we'll respond as
-            soon as possible.
+          <p className="text-xl text-gray-700">
+            A question about an order, a product or delivery? Send us a
+            message or call, and we&apos;ll get back to you.
           </p>
         </div>
 
@@ -137,7 +139,7 @@ export default function ContactPage() {
                     onChange={handleInputChange}
                     required
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
-                    placeholder="John"
+                    placeholder="Rana"
                   />
                 </div>
 
@@ -156,7 +158,7 @@ export default function ContactPage() {
                     onChange={handleInputChange}
                     required
                     className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
-                    placeholder="Doe"
+                    placeholder="Haddad"
                   />
                 </div>
               </div>
@@ -176,7 +178,7 @@ export default function ContactPage() {
                   onChange={handleInputChange}
                   required
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
-                  placeholder="john.doe@example.com"
+                  placeholder="rana@example.com"
                 />
               </div>
 
@@ -194,7 +196,7 @@ export default function ContactPage() {
                   value={formData.phone}
                   onChange={handleInputChange}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all"
-                  placeholder="(123) 456-7890"
+                  placeholder="70 123 456"
                 />
               </div>
 
@@ -238,7 +240,7 @@ export default function ContactPage() {
                   rows={6}
                   required
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all resize-none"
-                  placeholder="Tell us how we can help you..."
+                  placeholder="How can we help?"
                 />
               </div>
 
@@ -252,9 +254,6 @@ export default function ContactPage() {
                 {isSubmitting ? "Sending..." : "Send Message"}
               </Button>
 
-              <p className="text-sm text-gray-500 text-center">
-                We'll get back to you within 24-48 hours
-              </p>
             </form>
           </div>
 
@@ -269,17 +268,17 @@ export default function ContactPage() {
               <div className="space-y-6">
                 <div className="flex items-start">
                   <div className="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
-                    <Mail className="w-6 h-6 text-primary-600" />
+                    <Mail className="w-6 h-6 text-primary-700" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Email</h3>
                     <a
                       href="mailto:sleepycare.lb@gmail.com"
-                      className="text-gray-600 hover:text-primary-600 transition-colors"
+                      className="text-gray-700 hover:text-primary-700 transition-colors"
                     >
                       sleepycare.lb@gmail.com
                     </a>
-                    <p className="text-sm text-gray-500 mt-1">
+                    <p className="text-sm text-gray-700 mt-1">
                       For general inquiries
                     </p>
                   </div>
@@ -287,31 +286,28 @@ export default function ContactPage() {
 
                 <div className="flex items-start">
                   <div className="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
-                    <Phone className="w-6 h-6 text-primary-600" />
+                    <Phone className="w-6 h-6 text-primary-700" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">Phone</h3>
                     <a
                       href="tel:+96178749190"
-                      className="text-gray-600 hover:text-primary-600 transition-colors"
+                      className="text-gray-700 hover:text-primary-700 transition-colors"
                     >
-                      + (961) 78-749190
+                      +961 78 749 190
                     </a>
-                    <p className="text-sm text-gray-500 mt-1">
-                      Mon-Fri, 9am-6pm EST
-                    </p>
                   </div>
                 </div>
 
                 <div className="flex items-start">
                   <div className="flex-shrink-0 w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mr-4">
-                    <MapPin className="w-6 h-6 text-primary-600" />
+                    <MapPin className="w-6 h-6 text-primary-700" aria-hidden="true" />
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-1">
                       Address
                     </h3>
-                    <p className="text-gray-600">
+                    <p className="text-gray-700">
                       Tariq el Jdideh
                       <br />
                       Beirut
@@ -323,52 +319,17 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Business Hours */}
-            <div className="bg-gradient-to-br from-primary-600 to-primary-700 rounded-2xl shadow-sm p-8 text-white">
-              <div className="flex items-center mb-6">
-                <Clock className="w-6 h-6 mr-3" />
-                <h2 className="text-2xl font-bold">Business Hours</h2>
-              </div>
-
-              <div className="space-y-3">
-                <div className="flex justify-between items-center pb-3 border-b border-white/20">
-                  <span className="font-medium">Monday - Friday</span>
-                  <span>9:00 AM - 6:00 PM EST</span>
-                </div>
-                <div className="flex justify-between items-center pb-3 border-b border-white/20">
-                  <span className="font-medium">Saturday</span>
-                  <span>10:00 AM - 4:00 PM EST</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="font-medium">Sunday</span>
-                  <span>Closed</span>
-                </div>
-              </div>
-
-              <div className="mt-6 p-4 bg-white/10 rounded-lg">
-                <p className="text-sm text-white/90">
-                  <strong>Note:</strong> We respond to all inquiries within
-                  24-48 hours during business days.
-                </p>
-              </div>
-            </div>
-
             {/* FAQ Link */}
             <div className="bg-primary-50 rounded-2xl p-8 text-center">
               <h3 className="text-xl font-bold text-gray-900 mb-3">
-                Have a Quick Question?
+                A quick question?
               </h3>
-              <p className="text-gray-600 mb-6">
-                Check out our FAQ page for instant answers to common questions.
+              <p className="text-gray-700 mb-6">
+                Paying, delivery and your account are answered here.
               </p>
-              <a href="/faq">
-                <Button
-                  variant="outline"
-                  className="border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white"
-                >
-                  Visit FAQ
-                </Button>
-              </a>
+              <Link href="/faq" className={buttonStyles({ variant: "outline" })}>
+                Questions & answers
+              </Link>
             </div>
           </div>
         </div>
@@ -378,42 +339,44 @@ export default function ContactPage() {
           <div className="grid md:grid-cols-2 gap-6 max-w-2xl">
             <div className="bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
               <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                <Mail className="w-6 h-6 text-blue-600" />
+                <Package className="w-6 h-6 text-blue-700" aria-hidden="true" />
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">
-                Track Your Order
+                Follow your order
               </h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Get real-time updates on your order status
+              <p className="text-sm text-gray-700 mb-4">
+                See where each order is, from received to delivered
               </p>
-              <a
+              <Link
                 href="/orders"
-                className="text-primary-600 hover:text-primary-700 font-semibold text-sm"
+                className="text-primary-700 hover:text-primary-800 underline-offset-4 hover:underline font-semibold text-sm"
               >
-                Track Order →
-              </a>
+                My orders
+              </Link>
             </div>
 
             <div className="bg-white rounded-xl p-6 text-center shadow-sm hover:shadow-md transition-shadow">
               <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                <MapPin className="w-6 h-6 text-purple-600" />
+                <MapPin className="w-6 h-6 text-purple-700" aria-hidden="true" />
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">
-                Shipping Info
+                Delivery
               </h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Learn about our shipping options
+              <p className="text-sm text-gray-700 mb-4">
+                Where we deliver and how it works
               </p>
-              <a
+              <Link
                 href="/shipping"
-                className="text-primary-600 hover:text-primary-700 font-semibold text-sm"
+                className="text-primary-700 hover:text-primary-800 underline-offset-4 hover:underline font-semibold text-sm"
               >
-                Shipping Details →
-              </a>
+                Delivery details
+              </Link>
             </div>
           </div>
         </div>
       </div>
+
+      <CTASection />
     </div>
   );
 }

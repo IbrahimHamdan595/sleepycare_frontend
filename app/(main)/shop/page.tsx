@@ -311,7 +311,7 @@ function ShopPageContent() {
                           onClick={() => setCurrentPage(page)}
                           className={`px-3 py-2 rounded-lg transition ${
                             currentPage === page
-                              ? "bg-primary-600 text-white"
+                              ? "bg-primary-700 text-white"
                               : "border border-gray-300 hover:bg-gray-50"
                           }`}
                         >

@@ -20,6 +20,18 @@
   }
 }
 
+@layer base {
+  /* Tailwind's default placeholder grey is 2.5:1 on white; gray-500 is 4.8:1. */
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b7280;
+  }
+  ::selection {
+    background: #ccfbf1;
+    color: #134e4a;
+  }
+}
+
 @layer utilities {
   .text-balance {
     text-wrap: balance;

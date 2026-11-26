@@ -179,6 +179,7 @@ export default function AdminProductsPage() {
           <input
             type="text"
             placeholder="Search products..."
+            aria-label="Search products"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
@@ -272,15 +273,19 @@ export default function AdminProductsPage() {
                       <div className="flex justify-end space-x-2">
                         <button
                           onClick={() => handleEdit(product)}
+                          type="button"
+                          aria-label={`Edit ${product.name}`}
                           className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                         >
-                          <Edit className="w-4 h-4" />
+                          <Edit className="w-4 h-4" aria-hidden="true" />
                         </button>
                         <button
                           onClick={() => handleDelete(product.id)}
+                          type="button"
+                          aria-label={`Delete ${product.name}`}
                           className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          <Trash2 className="w-4 h-4" aria-hidden="true" />
                         </button>
                       </div>
                     </td>
@@ -307,10 +312,11 @@ export default function AdminProductsPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="product-product-name" className="block text-sm font-medium text-gray-700 mb-2">
                       Product Name *
                     </label>
                     <input
+                      id="product-product-name"
                       type="text"
                       value={formData.name}
                       onChange={(e) =>
@@ -322,10 +328,11 @@ export default function AdminProductsPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="product-category" className="block text-sm font-medium text-gray-700 mb-2">
                       Category
                     </label>
                     <select
+                      id="product-category"
                       value={formData.category_id}
                       onChange={(e) =>
                         setFormData((prev) => ({
@@ -344,10 +351,11 @@ export default function AdminProductsPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="product-price" className="block text-sm font-medium text-gray-700 mb-2">
                       Price *
                     </label>
                     <input
+                      id="product-price"
                       type="number"
                       step="0.01"
                       value={formData.price}
@@ -363,10 +371,11 @@ export default function AdminProductsPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label htmlFor="product-stock" className="block text-sm font-medium text-gray-700 mb-2">
                       Stock *
                     </label>
                     <input
+                      id="product-stock"
                       type="number"
                       value={formData.stock}
                       onChange={(e) =>
@@ -382,11 +391,12 @@ export default function AdminProductsPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="product-product-image" className="block text-sm font-medium text-gray-700 mb-2">
                     Product Image
                   </label>
                   <div className="space-y-3">
                     <input
+                      id="product-product-image"
                       type="file"
                       accept="image/*"
                       onChange={handleImageChange}
@@ -404,6 +414,7 @@ export default function AdminProductsPage() {
                         setImageChanged(true);
                       }}
                       placeholder="Enter image URL"
+                      aria-label="Image link"
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
                     />
                     {imagePreview && (
@@ -418,10 +429,11 @@ export default function AdminProductsPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="product-description" className="block text-sm font-medium text-gray-700 mb-2">
                     Description
                   </label>
                   <textarea
+                    id="product-description"
                     value={formData.description}
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, description: e.target.value }))

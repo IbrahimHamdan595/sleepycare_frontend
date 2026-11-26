@@ -22,6 +22,17 @@ const config: Config = {
           900: '#134e4a',
         },
       },
+      // The home hero stickers bob gently; switched off for reduced motion
+      // with motion-reduce:animate-none where they are used.
+      keyframes: {
+        'float': {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-6px)' },
+        },
+      },
+      animation: {
+        float: 'float 3s ease-in-out infinite',
+      },
       fontFamily: {
         sans: ['var(--font-sofia-sans)', 'system-ui', 'sans-serif'],
         pacifico: ['var(--font-pacifico)', 'cursive'],

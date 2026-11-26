@@ -48,6 +48,7 @@ export default function AdminUsersPage() {
           <input
             type="text"
             placeholder="Search users..."
+            aria-label="Search users"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"

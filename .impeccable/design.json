@@ -4,34 +4,119 @@
   "title": "Design System: SleepyCare",
   "extensions": {
     "colorMeta": {
-      "deep-teal": { "role": "primary", "displayName": "Deep Teal", "tonalRamp": ["#134e4a", "#115e59", "#0f766e", "#0d9488", "#14b8a6", "#5eead4", "#ccfbf1", "#f0fdfa"] },
-      "night-teal": { "role": "primary", "displayName": "Night Teal" },
-      "bright-teal": { "role": "primary", "displayName": "Bright Teal (decorative only)" },
-      "mint": { "role": "primary", "displayName": "Mint" },
-      "ink": { "role": "neutral", "displayName": "Ink", "tonalRamp": ["#111827", "#1f2937", "#374151", "#4b5563", "#6b7280", "#d1d5db", "#f3f4f6", "#f9fafb"] },
-      "page-mist": { "role": "neutral", "displayName": "Page Mist" },
-      "sticker-lilac": { "role": "tertiary", "displayName": "Sticker Lilac" },
-      "sticker-pink": { "role": "tertiary", "displayName": "Sticker Pink" },
-      "sticker-sky": { "role": "tertiary", "displayName": "Sticker Sky" }
+      "deep-teal": {
+        "role": "primary",
+        "displayName": "Deep Teal",
+        "tonalRamp": [
+          "#134e4a",
+          "#115e59",
+          "#0f766e",
+          "#0d9488",
+          "#14b8a6",
+          "#5eead4",
+          "#ccfbf1",
+          "#f0fdfa"
+        ]
+      },
+      "night-teal": {
+        "role": "primary",
+        "displayName": "Night Teal"
+      },
+      "bright-teal": {
+        "role": "primary",
+        "displayName": "Bright Teal (decorative only)"
+      },
+      "mint": {
+        "role": "primary",
+        "displayName": "Mint"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#d1d5db",
+          "#f3f4f6",
+          "#f9fafb"
+        ]
+      },
+      "page-mist": {
+        "role": "neutral",
+        "displayName": "Page Mist"
+      },
+      "sticker-lilac": {
+        "role": "tertiary",
+        "displayName": "Sticker Lilac"
+      },
+      "sticker-pink": {
+        "role": "tertiary",
+        "displayName": "Sticker Pink"
+      },
+      "sticker-sky": {
+        "role": "tertiary",
+        "displayName": "Sticker Sky"
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display (Pacifico)", "purpose": "The home hero headline and sticker lettering only." },
-      "headline": { "displayName": "Headline", "purpose": "Page titles." },
-      "body": { "displayName": "Body", "purpose": "Paragraphs and form text." }
+      "display": {
+        "displayName": "Display (Pacifico)",
+        "purpose": "Home headings, info page titles and stickers."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and form text."
+      }
     },
     "shadows": [
-      { "name": "hairline-lift", "value": "0 1px 2px rgba(0,0,0,0.05)", "purpose": "Navbar and cards at rest." },
-      { "name": "card-hover", "value": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)", "purpose": "Product cards on hover." },
-      { "name": "floating", "value": "0 25px 50px -12px rgba(0,0,0,0.25)", "purpose": "Dialogs, cart drawer, admin phone menu button." }
+      {
+        "name": "hairline-lift",
+        "value": "0 1px 2px rgba(0,0,0,0.05)",
+        "purpose": "Navbar and cards at rest."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)",
+        "purpose": "Product cards on hover."
+      },
+      {
+        "name": "floating",
+        "value": "0 25px 50px -12px rgba(0,0,0,0.25)",
+        "purpose": "Dialogs, cart drawer, admin phone menu button."
+      }
     ],
     "motion": [
-      { "name": "bounce-slow", "value": "3s ease-in-out infinite", "purpose": "Hero stickers bobbing; off for reduced motion." },
-      { "name": "state", "value": "200ms ease", "purpose": "Button and link colour changes." }
+      {
+        "name": "float",
+        "value": "3s ease-in-out infinite",
+        "purpose": "Hero stickers bobbing; off for reduced motion."
+      },
+      {
+        "name": "state",
+        "value": "200ms ease",
+        "purpose": "Button and link colour changes."
+      }
     ],
     "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" }
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
     ]
   },
   "components": [
@@ -88,16 +173,32 @@
     "overview": "SleepyCare is a small Beirut shop that happens to have a website: warm, local and practical. Personality lives on the front step, not in the aisles: the home hero carries the script headline and bobbing stickers; every screen where shoppers get something done is calm, white and teal.",
     "keyCharacteristics": [
       "One brand colour, a deep teal, used for actions, links and small accents.",
-      "A script display face for the one hero headline; Sofia Sans for everything else.",
+      "A script display face for the home and info page headings; Sofia Sans for everything else.",
       "Gently rounded white cards on a light grey page, with soft shadows.",
       "Playful stickers and motion on the home hero only, and always switched off for reduced motion.",
       "Lebanon-first details: +961 phone numbers, governorates, USD prices, cash on delivery."
     ],
     "rules": [
-      { "name": "The One Teal Rule", "body": "Teal means \"you can act here\". Don't use it for decoration that looks clickable, and don't add a second accent colour for actions.", "section": "colors" },
-      { "name": "The Readable Teal Rule", "body": "White text sits only on Deep Teal or darker. Bright Teal and anything lighter never carries white or small text.", "section": "colors" },
-      { "name": "The No Yellow Rule", "body": "No yellow highlights or hovers on teal; the old template's yellow-on-teal fails contrast and isn't SleepyCare.", "section": "colors" },
-      { "name": "The One Script Rule", "body": "Pacifico appears once per page at most, as the hero headline or a sticker. Never for body text, buttons, prices or anything a shopper must read quickly.", "section": "typography" }
+      {
+        "name": "The One Teal Rule",
+        "body": "Teal means \"you can act here\". Don't use it for decoration that looks clickable, and don't add a second accent colour for actions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Teal Rule",
+        "body": "White text sits only on Deep Teal or darker. Bright Teal and anything lighter never carries white or small text.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Yellow Rule",
+        "body": "No yellow highlights or hovers on teal; the old template's yellow-on-teal fails contrast and isn't SleepyCare.",
+        "section": "colors"
+      },
+      {
+        "name": "The Front Step Script Rule",
+        "body": "Pacifico lives on the front step: the home page headings and stickers, and the titles of the about, FAQ, shipping and contact pages. Never on shopping, checkout, account or admin screens, and never for body text, buttons or prices.",
+        "section": "typography"
+      }
     ],
     "dos": [
       "Do use Deep Teal for every filled button and text link, and keep white text off anything lighter.",
@@ -112,7 +213,7 @@
       "Don't mention US shipping, US time zones or anything that isn't Lebanon.",
       "Don't put the closing band, stickers or other marketing on checkout, orders, account or admin screens.",
       "Don't use yellow, gradients or glows on teal.",
-      "Don't use Pacifico for anything a shopper needs to read quickly."
+      "Don't use Pacifico on shopping, checkout, account or admin screens, or for anything a shopper needs to read quickly."
     ]
   }
 }

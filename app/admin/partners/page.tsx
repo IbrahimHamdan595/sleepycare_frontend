@@ -126,6 +126,7 @@ export default function AdminPartnersPage() {
           <input
             type="text"
             placeholder="Search partners..."
+            aria-label="Search partners"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
@@ -160,15 +161,19 @@ export default function AdminPartnersPage() {
               <div className="flex justify-center space-x-2 pt-4 border-t">
                 <button
                   onClick={() => handleEdit(partner)}
+                  type="button"
+                  aria-label={`Edit ${partner.name}`}
                   className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                 >
-                  <Edit className="w-4 h-4" />
+                  <Edit className="w-4 h-4" aria-hidden="true" />
                 </button>
                 <button
                   onClick={() => handleDelete(partner.id)}
+                  type="button"
+                  aria-label={`Delete ${partner.name}`}
                   className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -190,10 +195,11 @@ export default function AdminPartnersPage() {
               </h2>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="partner-partner-name" className="block text-sm font-medium text-gray-700 mb-2">
                     Partner Name
                   </label>
                   <input
+                    id="partner-partner-name"
                     type="text"
                     value={formData.name}
                     onChange={(e) =>
@@ -205,11 +211,12 @@ export default function AdminPartnersPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label htmlFor="partner-partner-logo" className="block text-sm font-medium text-gray-700 mb-2">
                     Partner Logo
                   </label>
                   <div className="space-y-3">
                     <input
+                      id="partner-partner-logo"
                       type="file"
                       accept="image/*"
                       onChange={handleLogoChange}

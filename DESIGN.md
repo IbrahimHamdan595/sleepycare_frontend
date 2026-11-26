@@ -103,7 +103,7 @@ Copy speaks the same way: warm, caring and plain, in the shop's own voice. It ne
 
 **Key Characteristics:**
 - One brand colour, a deep teal, used for actions, links and small accents.
-- A script display face for the one hero headline; Sofia Sans for everything else.
+- A script display face for the home and info page headings; Sofia Sans for everything else.
 - Gently rounded white cards on a light grey page, with soft shadows.
 - Playful stickers and motion on the home hero only, and always switched off for reduced motion.
 - Lebanon-first details: +961 phone numbers, governorates, USD prices, cash on delivery.
@@ -146,14 +146,14 @@ One deep teal does all the talking; everything else is white, misty grey and ink
 **Character:** A cheerful hand-lettered script for one shout, paired with a friendly, slightly condensed sans that does all the real work.
 
 ### Hierarchy
-- **Display** (Pacifico 400, 2.25rem on phones to 4.5rem on desktop, 1.25): the home hero headline and sticker lettering only.
+- **Display** (Pacifico 400, 2.25rem on phones to 4.5rem on desktop, 1.25): the home hero headline, home section headings, the page titles of the about, FAQ, shipping and contact pages, and sticker lettering.
 - **Headline** (Sofia Sans 700, 1.875rem, 1.2): page titles ("My orders", "Delivery & tax", "Products").
 - **Title** (Sofia Sans 600, 1rem to 1.25rem, 1.5): card titles, product names, section headings inside a page.
 - **Body** (Sofia Sans 400, 1rem, 1.5): paragraphs and form text; keep long text to about 65ch.
 - **Label** (Sofia Sans 500, 0.875rem, 1.43): buttons in tight spots, badges, table headers, hints.
 
 ### Named Rules
-**The One Script Rule.** Pacifico appears once per page at most, as the hero headline or a sticker. Never for body text, buttons, prices or anything a shopper must read quickly.
+**The Front Step Script Rule.** Pacifico lives on the front step: the home page headings and stickers, and the titles of the about, FAQ, shipping and contact pages. Never on shopping, checkout, account or admin screens, and never for body text, buttons or prices.
 
 ## Layout
 
@@ -228,4 +228,4 @@ A Night Teal band before the footer on the home, about, FAQ, shipping and contac
 - **Don't** mention US shipping, US time zones or anything that isn't Lebanon.
 - **Don't** put the closing band, stickers or other marketing on checkout, orders, account or admin screens.
 - **Don't** use yellow, gradients or glows on teal.
-- **Don't** use Pacifico for anything a shopper needs to read quickly.
+- **Don't** use Pacifico on shopping, checkout, account or admin screens, or for anything a shopper needs to read quickly.

@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { AuthBootstrap } from '@/components/AuthBootstrap';
 
 export function QueryProvider({ children }: { children: React.ReactNode }) {
@@ -25,7 +26,8 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthBootstrap />
-      {children}
+      {/* Entrance animations stop moving for visitors who ask for reduced motion. */}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
       {process.env.NODE_ENV === 'development' && <ReactQueryDevtools initialIsOpen={false} buttonPosition="bottom-right" />}
     </QueryClientProvider>
   );

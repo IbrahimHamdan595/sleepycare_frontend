@@ -14,9 +14,9 @@ const pacifico = Pacifico({
 });
 
 export const metadata: Metadata = {
-  title: "Sleepycare - Premium Wipes for Every Need",
+  title: "Sleepycare: wipes delivered all over Lebanon",
   description:
-    "Shop high-quality surface wipes, floor wipes, and super clean series. Eco-friendly, safe, and effective cleaning solutions.",
+    "Order wipes online from Sleepycare in Beirut and pay in cash when your order arrives, anywhere in Lebanon.",
 };
 
 export default function RootLayout({

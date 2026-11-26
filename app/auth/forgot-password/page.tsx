@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Mail, ArrowLeft } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
+import { Button, buttonStyles } from '@/components/ui/Button';
 import { authApi } from '@/lib/api/api';
 
 export default function ForgotPasswordPage() {
@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
             <div className="mt-6 text-center">
               <Link
                 href="/auth/login"
-                className="inline-flex items-center space-x-2 text-primary-600 hover:text-primary-700"
+                className="inline-flex items-center space-x-2 text-primary-700 hover:text-primary-800"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Login</span>
@@ -89,10 +89,8 @@ export default function ForgotPasswordPage() {
             <p className="text-gray-600 mb-6">
               We&apos;ve sent a password reset link to <strong>{email}</strong>
             </p>
-            <Link href="/auth/login">
-              <Button variant="outline" className="w-full">
-                Back to Login
-              </Button>
+            <Link href="/auth/login" className={buttonStyles({ variant: 'outline', className: 'w-full' })}>
+              Back to sign in
             </Link>
           </div>
         )}

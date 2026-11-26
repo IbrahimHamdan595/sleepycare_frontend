@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { Heart, Star } from "lucide-react";
+import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/ProductCard";
 import { Product } from "@/lib/store/cart";
@@ -106,44 +106,6 @@ export function AnimatedCategoryGrid({ categories }: { categories: any[] }) {
   );
 }
 
-
-export function AnimatedTestimonialGrid({
-  testimonials,
-}: {
-  testimonials: any[];
-}) {
-  return (
-    <motion.div
-      variants={staggerContainer}
-      initial="initial"
-      whileInView="animate"
-      viewport={{ once: true }}
-      className="grid md:grid-cols-3 gap-8"
-    >
-      {testimonials.map((testimonial) => (
-        <motion.div
-          key={testimonial.id}
-          variants={fadeInUp}
-          whileHover={{ y: -5, transition: { duration: 0.2 } }}
-          className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow"
-        >
-          <div className="flex mb-4">
-            {[...Array(testimonial.rating)].map((_, i) => (
-              <Star key={i} className="w-5 h-5 text-yellow-400 fill-current" />
-            ))}
-          </div>
-          <p className="text-gray-700 text-lg mb-6 leading-relaxed">
-            {testimonial.content}
-          </p>
-          <div>
-            <p className="font-bold text-gray-900">{testimonial.name}</p>
-            <p className="text-sm text-gray-500">{testimonial.role}</p>
-          </div>
-        </motion.div>
-      ))}
-    </motion.div>
-  );
-}
 
 export function AnimatedSocialGrid({ products }: { products: Product[] }) {
   return (

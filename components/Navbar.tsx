@@ -18,7 +18,7 @@ import { useCartStore } from "@/lib/store/cart";
 import { useHydrated } from "@/lib/hooks/useHydrated";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { useCategories } from "@/lib/hooks/useQueries";
-import { Button } from "./ui/Button";
+import { Button, buttonStyles } from "./ui/Button";
 import { CartDrawer } from "./CartDrawer";
 
 export function Navbar() {
@@ -80,7 +80,7 @@ export function Navbar() {
           <div className="flex justify-between items-center h-16">
             {/* Logo */}
             <Link href="/" className="flex items-center space-x-2">
-              <span className="text-xl font-bold text-primary-600">
+              <span className="text-xl font-bold text-primary-700">
                 Sleepycare
               </span>
             </Link>
@@ -89,13 +89,13 @@ export function Navbar() {
             <div className="hidden md:flex items-center space-x-8">
               <Link
                 href="/shop"
-                className="text-gray-700 hover:text-primary-600 transition-colors"
+                className="text-gray-700 hover:text-primary-700 transition-colors"
               >
                 Shop
               </Link>
               <Link
                 href="/about"
-                className="text-gray-700 hover:text-primary-600 transition-colors"
+                className="text-gray-700 hover:text-primary-700 transition-colors"
               >
                 About
               </Link>
@@ -104,7 +104,7 @@ export function Navbar() {
               <div className="relative" ref={categoriesRef}>
                 <button
                   onClick={() => setCategoriesOpen(!categoriesOpen)}
-                  className="flex items-center space-x-1 text-gray-700 hover:text-primary-600 transition-colors"
+                  className="flex items-center space-x-1 text-gray-700 hover:text-primary-700 transition-colors"
                 >
                   <span>Categories</span>
                   <ChevronDown className="w-4 h-4" />
@@ -135,13 +135,13 @@ export function Navbar() {
 
               <Link
                 href="/faq"
-                className="text-gray-700 hover:text-primary-600 transition-colors"
+                className="text-gray-700 hover:text-primary-700 transition-colors"
               >
                 FAQ
               </Link>
               <Link
                 href="/contact"
-                className="text-gray-700 hover:text-primary-600 transition-colors"
+                className="text-gray-700 hover:text-primary-700 transition-colors"
               >
                 Contact Us
               </Link>
@@ -168,14 +168,12 @@ export function Navbar() {
                 {isAuthenticated && user ? (
                   user.role === "admin" ? (
                     <div className="flex items-center space-x-2">
-                      <Link href="/admin">
-                        <Button size="sm" variant="secondary">
-                          Admin
-                        </Button>
+                      <Link href="/admin" className={buttonStyles({ size: 'sm', variant: 'secondary' })}>
+                        Admin
                       </Link>
                       <button
                         onClick={handleLogout}
-                        className="flex items-center space-x-1 text-gray-700 hover:text-primary-600"
+                        className="flex items-center space-x-1 text-gray-700 hover:text-primary-700"
                       >
                         <LogOut className="w-4 h-4" />
                         <span className="text-sm">Logout</span>
@@ -185,7 +183,7 @@ export function Navbar() {
                     <>
                       <button
                         onClick={() => setUserMenuOpen(!userMenuOpen)}
-                        className="flex items-center space-x-2 text-gray-700 hover:text-primary-600"
+                        className="flex items-center space-x-2 text-gray-700 hover:text-primary-700"
                       >
                         <User className="w-5 h-5" />
                         <span className="text-sm">{user.name}</span>
@@ -239,8 +237,8 @@ export function Navbar() {
                     </>
                   )
                 ) : (
-                  <Link href="/auth/login">
-                    <Button size="sm">Login</Button>
+                  <Link href="/auth/login" className={buttonStyles({ size: 'sm' })}>
+                    Sign in
                   </Link>
                 )}
               </div>
@@ -267,7 +265,7 @@ export function Navbar() {
             <div className="md:hidden py-4 space-y-3 border-t">
               <Link
                 href="/shop"
-                className="block py-2 text-gray-700 hover:text-primary-600"
+                className="block py-2 text-gray-700 hover:text-primary-700"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Shop
@@ -282,7 +280,7 @@ export function Navbar() {
                   <Link
                     key={category.id}
                     href={`/shop?category=${category.id}`}
-                    className="block py-2 pl-4 text-gray-600 hover:text-primary-600"
+                    className="block py-2 pl-4 text-gray-700 hover:text-primary-700"
                     onClick={() => setMobileMenuOpen(false)}
                     prefetch={false}
                   >
@@ -296,21 +294,21 @@ export function Navbar() {
 
               <Link
                 href="/contact"
-                className="block py-2 text-gray-700 hover:text-primary-600"
+                className="block py-2 text-gray-700 hover:text-primary-700"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Contact Us
               </Link>
               <Link
                 href="/about"
-                className="block py-2 text-gray-700 hover:text-primary-600"
+                className="block py-2 text-gray-700 hover:text-primary-700"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 About
               </Link>
               <Link
                 href="/faq"
-                className="block py-2 text-gray-700 hover:text-primary-600"
+                className="block py-2 text-gray-700 hover:text-primary-700"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 FAQ
@@ -322,7 +320,7 @@ export function Navbar() {
                   <div className="space-y-2">
                     <Link
                       href="/admin"
-                      className="block py-2 text-primary-600 font-medium"
+                      className="block py-2 text-primary-700 font-medium"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       Admin
@@ -373,7 +371,7 @@ export function Navbar() {
               ) : (
                 <Link
                   href="/auth/login"
-                  className="block py-2 text-primary-600 font-medium"
+                  className="block py-2 text-primary-700 font-medium"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   Login / Register

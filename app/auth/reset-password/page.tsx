@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Lock, ArrowLeft, CheckCircle } from "lucide-react";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonStyles } from '@/components/ui/Button';
 import { authApi } from "@/lib/api/api";
 
 function ResetPasswordForm() {
@@ -77,8 +77,8 @@ function ResetPasswordForm() {
             <p className="text-sm text-gray-500">
               Redirecting to login page...
             </p>
-            <Link href="/auth/login" className="mt-4 inline-block">
-              <Button className="w-full">Go to Login</Button>
+            <Link href="/auth/login" className={buttonStyles({ className: 'mt-4 w-full' })}>
+              Go to sign in
             </Link>
           </div>
         </div>
@@ -155,7 +155,7 @@ function ResetPasswordForm() {
         <div className="mt-6 text-center">
           <Link
             href="/auth/login"
-            className="inline-flex items-center space-x-2 text-primary-600 hover:text-primary-700"
+            className="inline-flex items-center space-x-2 text-primary-700 hover:text-primary-800"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Login</span>
