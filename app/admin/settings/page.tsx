@@ -7,13 +7,14 @@ import { adminSettingsApi, settingsApi } from "@/lib/api/api";
 import { estimateTotals, type StoreSettings } from "@/lib/pricing";
 import { formatPrice } from "@/lib/utils";
 
-const FIELDS: { key: keyof StoreSettings; label: string; hint: string; suffix: string; max: number }[] = [
+const FIELDS: { key: keyof StoreSettings; label: string; hint: string; suffix: string; max: number; error: string }[] = [
   {
     key: "delivery_fee",
     label: "Delivery fee",
     hint: "Charged on every order below the free-delivery amount.",
     suffix: "USD",
     max: 99999999,
+    error: "Use an amount of 0 or more.",
   },
   {
     key: "free_delivery_threshold",
@@ -21,6 +22,7 @@ const FIELDS: { key: keyof StoreSettings; label: string; hint: string; suffix: s
     hint: "Orders whose items reach this amount get free delivery. Use 0 for always free.",
     suffix: "USD",
     max: 99999999,
+    error: "Use an amount of 0 or more.",
   },
   {
     key: "tax_rate_percent",
@@ -28,6 +30,7 @@ const FIELDS: { key: keyof StoreSettings; label: string; hint: string; suffix: s
     hint: "Added on top of the items' price. Use 0 if your prices already include tax.",
     suffix: "%",
     max: 100,
+    error: "Use a number between 0 and 100.",
   },
 ];
 
@@ -70,7 +73,8 @@ export default function AdminSettingsPage() {
     free_delivery_threshold: Number(form.free_delivery_threshold),
     tax_rate_percent: Number(form.tax_rate_percent),
   };
-  const valid = FIELDS.every(({ key, max }) => form[key] !== "" && values[key] >= 0 && values[key] <= max);
+  const fieldOk = (key: keyof StoreSettings, max: number) => form[key] !== "" && values[key] >= 0 && values[key] <= max;
+  const valid = FIELDS.every(({ key, max }) => fieldOk(key, max));
   const example = estimateTotals(20, values);
 
   return (
@@ -87,7 +91,7 @@ export default function AdminSettingsPage() {
         }}
         className="bg-white rounded-2xl shadow-sm p-6 space-y-6"
       >
-        {FIELDS.map(({ key, label, hint, suffix, max }) => (
+        {FIELDS.map(({ key, label, hint, suffix, max, error }) => (
           <div key={key}>
             <label htmlFor={`setting-${key}`} className="block font-semibold text-gray-900 mb-1">
               {label}
@@ -105,7 +109,8 @@ export default function AdminSettingsPage() {
                 step="0.01"
                 required
                 value={form[key]}
-                aria-describedby={`setting-${key}-hint`}
+                aria-invalid={!fieldOk(key, max)}
+                aria-describedby={`setting-${key}-hint${fieldOk(key, max) ? "" : ` setting-${key}-error`}`}
                 onChange={(e) => {
                   setForm({ ...form, [key]: e.target.value });
                   setSaved(false);
@@ -114,6 +119,11 @@ export default function AdminSettingsPage() {
               />
               <span className="text-gray-700">{suffix}</span>
             </div>
+            {!fieldOk(key, max) && (
+              <p id={`setting-${key}-error`} className="mt-1 text-sm text-red-700">
+                {error}
+              </p>
+            )}
           </div>
         ))}
 
