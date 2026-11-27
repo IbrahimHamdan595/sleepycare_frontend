@@ -2,7 +2,7 @@
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { PartnerLogo } from "./PartnerLogo";
 
 // Import Swiper styles
@@ -15,6 +15,8 @@ interface Partner {
 }
 
 export function PartnersCarousel({ partners }: { partners: Partner[] }) {
+  // Looping slides stay still for visitors who ask for reduced motion.
+  const reduceMotion = useReducedMotion();
   // Nothing to show (none yet, or they could not be loaded): leave the space out.
   if (!partners || partners.length === 0) return null;
 
@@ -31,10 +33,7 @@ export function PartnersCarousel({ partners }: { partners: Partner[] }) {
         spaceBetween={30}
         slidesPerView={2}
         loop={true}
-        autoplay={{
-          delay: 2500,
-          disableOnInteraction: false,
-        }}
+        autoplay={reduceMotion ? false : { delay: 2500, disableOnInteraction: false }}
         breakpoints={{
           640: {
             slidesPerView: 3,

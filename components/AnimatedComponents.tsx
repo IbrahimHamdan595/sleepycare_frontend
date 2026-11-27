@@ -1,10 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import Image from "next/image";
 import { Heart } from "lucide-react";
-import { Button } from "@/components/ui/Button";
 import { ProductCard } from "@/components/ProductCard";
 import { Product } from "@/lib/store/cart";
 
@@ -75,37 +73,6 @@ export function AnimatedProductGrid({ products }: { products: Product[] }) {
     </motion.div>
   );
 }
-
-export function AnimatedCategoryGrid({ categories }: { categories: any[] }) {
-  return (
-    <motion.div
-      variants={staggerContainer}
-      initial="initial"
-      whileInView="animate"
-      viewport={{ once: true }}
-      className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center"
-    >
-      {categories.map((category, index) => (
-        <motion.div
-          key={category.id}
-          variants={{
-            initial: { opacity: 0, scale: 0.8 },
-            animate: { opacity: 1, scale: 1 },
-          }}
-          whileHover={{ scale: 1.1, transition: { duration: 0.2 } }}
-        >
-          <Link href={`/shop?category=${category.id}`} className="group text-center block" prefetch={false}>
-            <div className="text-5xl mb-2">
-              {category.icon}
-            </div>
-            <p className="text-sm font-medium text-gray-600">{category.name}</p>
-          </Link>
-        </motion.div>
-      ))}
-    </motion.div>
-  );
-}
-
 
 export function AnimatedSocialGrid({ products }: { products: Product[] }) {
   return (

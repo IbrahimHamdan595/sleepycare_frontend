@@ -6,11 +6,9 @@ import { buttonStyles } from "@/components/ui/Button";
 import { CTASection } from "@/components/CTASection";
 import { useStoreSettings } from "@/lib/hooks/useSettings";
 import { formatPrice } from "@/lib/utils";
-import { ProductCard } from "@/components/ProductCard";
 import dynamic from "next/dynamic";
 import {
   useBestSellers,
-  useCategories,
   usePartners,
 } from "@/lib/hooks/useQueries";
 
@@ -24,7 +22,6 @@ import {
   AnimatedHero,
   AnimatedSection,
   AnimatedProductGrid,
-  AnimatedCategoryGrid,
   AnimatedSocialGrid,
 } from "@/components/AnimatedComponents";
 import { PartnersCarousel } from "@/components/PartnersCarousel";
@@ -33,9 +30,8 @@ import image from "@/public/image1.jpg";
 export default function HomePage() {
   // Fetch data with TanStack Query
   const { data: bestSellers = [] } = useBestSellers();
-  const { data: categories = [] } = useCategories();
   const { data: partners } = usePartners();
-  const { free_delivery_threshold } = useStoreSettings();
+  const { delivery_fee, free_delivery_threshold } = useStoreSettings();
 
   return (
     <div>
@@ -106,7 +102,7 @@ export default function HomePage() {
               >
                 <div className="bg-pink-200 rounded-3xl px-4 py-2 md:px-6 md:py-3 border-4 border-pink-400 shadow-lg -rotate-6">
                   <p className="text-pink-800 font-pacifico text-xs md:text-base">
-                    {free_delivery_threshold > 0 ? (
+                    {delivery_fee > 0 && free_delivery_threshold > 0 ? (
                       <>
                         Free delivery
                         <br />
@@ -183,7 +179,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Available At - Retailer Logos */}
+      {/* Where to buy: only when there are partners to show */}
+      {partners && partners.length > 0 && (
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AnimatedSection>
@@ -191,9 +188,10 @@ export default function HomePage() {
               find us at
             </h2>
           </AnimatedSection>
-          <PartnersCarousel partners={partners || []} />
+          <PartnersCarousel partners={partners} />
         </div>
       </section>
+      )}
 
       {/* Social Media Feed */}
       <section className="py-20 bg-white">
