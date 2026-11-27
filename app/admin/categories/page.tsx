@@ -220,28 +220,16 @@ export default function AdminCategoriesPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="category-icon-emoji-or-image" className="block text-sm font-medium text-gray-700 mb-2">
-                    Icon (Emoji or Image)
+                  <label htmlFor="category-icon" className="block text-sm font-medium text-gray-700 mb-2">
+                    Icon image
                   </label>
                   <div className="space-y-3">
                     <input
-                      id="category-icon-emoji-or-image"
+                      id="category-icon"
                       type="file"
                       accept="image/*"
                       onChange={handleIconChange}
                       className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary-50 file:text-primary-700 hover:file:bg-primary-100"
-                    />
-                    <div className="text-center text-sm text-gray-500">or</div>
-                    <input
-                      type="text"
-                      value={formData.icon}
-                      onChange={(e) => {
-                        setFormData({ ...formData, icon: e.target.value });
-                        setIconPreview(e.target.value);
-                      }}
-                      placeholder="Enter emoji (🧼) or image URL"
-                      aria-label="Icon as an emoji or image link"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none"
                     />
                     {iconPreview && (
                       <div className="mt-2 flex justify-center">
@@ -258,7 +246,7 @@ export default function AdminCategoriesPage() {
                     )}
                   </div>
                   <p className="text-xs text-gray-500 mt-1">
-                    Upload an image or use an emoji to represent this category
+                    Optional. An image that represents this category.
                   </p>
                 </div>
                 <div>
