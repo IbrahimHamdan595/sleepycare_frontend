@@ -168,7 +168,8 @@ export const useCreateOrder = () => {
 
   return useMutation({
     mutationFn: (data: OrderCreate) => ordersApi.create(data),
-    onSuccess: () => {
+    // Also after a failure: "not enough stock" means the shown stock is out of date.
+    onSettled: () => {
       // The order list changed, and so did the stock of what was bought.
       queryClient.invalidateQueries({ queryKey: ['orders'] });
       queryClient.invalidateQueries({ queryKey: ['admin', 'orders'] });

@@ -64,8 +64,8 @@ function OrderPlaced({ order }: { order: OrderRead }) {
         </div>
         <h1 className="text-2xl font-bold text-gray-900">Thank you, your order is in</h1>
         <p className="mt-2 text-gray-700">
-          Order <span className="font-semibold">{orderNumber(order.id)}</span>. We&apos;ve sent the details to your
-          email.
+          Order <span className="font-semibold">{orderNumber(order.id)}</span>. We&apos;ll email you the
+          details.
         </p>
 
         <div className="mt-6 rounded-xl bg-primary-50 p-4">

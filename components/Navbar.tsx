@@ -9,7 +9,6 @@ import {
   LogOut,
   ChevronDown,
   Package,
-  Settings,
 } from "lucide-react";
 
 import { useState, useEffect, useRef } from "react";
@@ -18,7 +17,7 @@ import { useCartStore } from "@/lib/store/cart";
 import { useHydrated } from "@/lib/hooks/useHydrated";
 import { useAuth } from "@/lib/hooks/useAuth";
 import { useCategories } from "@/lib/hooks/useQueries";
-import { Button, buttonStyles } from "./ui/Button";
+import { buttonStyles } from "./ui/Button";
 import { CartDrawer } from "./CartDrawer";
 
 export function Navbar() {
@@ -176,7 +175,7 @@ export function Navbar() {
                         className="flex items-center space-x-1 text-gray-700 hover:text-primary-700"
                       >
                         <LogOut className="w-4 h-4" />
-                        <span className="text-sm">Logout</span>
+                        <span className="text-sm">Sign out</span>
                       </button>
                     </div>
                   ) : (
@@ -215,21 +214,13 @@ export function Navbar() {
                             <Package className="w-4 h-4" />
                             <span>My Orders</span>
                           </Link>
-                          <Link
-                            href="/profile"
-                            onClick={() => setUserMenuOpen(false)}
-                            className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center space-x-2"
-                          >
-                            <Settings className="w-4 h-4" />
-                            <span>Settings</span>
-                          </Link>
                           <div className="border-t mt-1 pt-1">
                             <button
                               onClick={handleLogout}
                               className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100 flex items-center space-x-2"
                             >
                               <LogOut className="w-4 h-4" />
-                              <span>Logout</span>
+                              <span>Sign out</span>
                             </button>
                           </div>
                         </div>
@@ -332,7 +323,7 @@ export function Navbar() {
                       }}
                       className="block w-full text-left py-2 text-red-600 font-medium"
                     >
-                      Logout
+                      Sign out
                     </button>
                   </div>
                 ) : (
@@ -364,7 +355,7 @@ export function Navbar() {
                       }}
                       className="block w-full text-left py-2 text-red-600 font-medium"
                     >
-                      Logout
+                      Sign out
                     </button>
                   </div>
                 )
@@ -374,7 +365,7 @@ export function Navbar() {
                   className="block py-2 text-primary-700 font-medium"
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  Login / Register
+                  Sign in
                 </Link>
               )}
             </div>
