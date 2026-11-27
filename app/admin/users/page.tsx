@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { Search } from 'lucide-react';
-import { UserRead } from '@/lib/api/types';
 import { useAdminUsers } from '@/lib/hooks/useQueries';
 
 interface User {

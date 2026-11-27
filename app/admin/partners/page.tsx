@@ -10,7 +10,6 @@ import {
   useUpdatePartner,
   useDeletePartner,
 } from "@/lib/hooks/useQueries";
-import { PartnerRead } from "@/lib/api/types";
 
 interface Partner {
   id: string;
@@ -27,14 +26,12 @@ export default function AdminPartnersPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [showModal, setShowModal] = useState(false);
   const [editingPartner, setEditingPartner] = useState<Partner | null>(null);
-  const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreview, setLogoPreview] = useState<string>("");
   const [formData, setFormData] = useState({ name: "", icon: "" });
 
   const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setLogoFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
         const base64String = reader.result as string;
@@ -51,7 +48,6 @@ export default function AdminPartnersPage() {
 
   const handleAdd = () => {
     setEditingPartner(null);
-    setLogoFile(null);
     setLogoPreview("");
     setFormData({ name: "", icon: "" });
     setShowModal(true);
@@ -59,7 +55,6 @@ export default function AdminPartnersPage() {
 
   const handleEdit = (partner: Partner) => {
     setEditingPartner(partner);
-    setLogoFile(null);
     setLogoPreview(partner.icon);
     setFormData({ name: partner.name, icon: partner.icon });
     setShowModal(true);
@@ -98,7 +93,7 @@ export default function AdminPartnersPage() {
       setFormData({ name: "", icon: "" });
     } catch (error) {
       console.error("Failed to save partner:", error);
-      alert("Failed to save partner");
+      alert(error instanceof Error && error.message ? error.message : "Failed to save partner");
     }
   };
 

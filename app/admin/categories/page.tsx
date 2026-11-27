@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Edit, Trash2, Plus, Search } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { CategoryRead } from '@/lib/api/types';
 import { useCategories, useCreateCategory, useUpdateCategory, useDeleteCategory } from '@/lib/hooks/useQueries';
 
 interface Category {
@@ -22,14 +21,12 @@ export default function AdminCategoriesPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-  const [iconFile, setIconFile] = useState<File | null>(null);
   const [iconPreview, setIconPreview] = useState<string>('');
   const [formData, setFormData] = useState({ name: '', description: '', icon: '' });
 
   const handleIconChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setIconFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
         const base64String = reader.result as string;
@@ -46,7 +43,6 @@ export default function AdminCategoriesPage() {
 
   const handleAdd = () => {
     setEditingCategory(null);
-    setIconFile(null);
     setIconPreview('');
     setFormData({ name: '', description: '', icon: '' });
     setShowModal(true);
@@ -54,7 +50,6 @@ export default function AdminCategoriesPage() {
 
   const handleEdit = (category: Category) => {
     setEditingCategory(category);
-    setIconFile(null);
     setIconPreview(category.icon || '');
     setFormData({ name: category.name, description: category.description || '', icon: category.icon || '' });
     setShowModal(true);
@@ -95,7 +90,7 @@ export default function AdminCategoriesPage() {
       setFormData({ name: '', description: '', icon: '' });
     } catch (error) {
       console.error('Failed to save category:', error);
-      alert('Failed to save category');
+      alert(error instanceof Error && error.message ? error.message : 'Failed to save category');
     }
   };
 

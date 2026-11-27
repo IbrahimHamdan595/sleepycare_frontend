@@ -149,7 +149,7 @@ export default function AdminProductsPage() {
       setShowModal(false);
     } catch (error) {
       console.error("Failed to save product:", error);
-      alert("Failed to save product");
+      alert(error instanceof Error && error.message ? error.message : "Failed to save product");
     } finally {
       setIsSubmitting(false);
     }
