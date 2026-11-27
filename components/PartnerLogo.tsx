@@ -3,7 +3,7 @@ export function PartnerLogo({ icon, name, size = "h-16" }: { icon: string | null
   if (!icon) return null;
   const isImage = /^(https?:\/\/|\/|data:image\/)/.test(icon);
   if (isImage) {
-    // eslint-disable-next-line @next/next/no-img-element -- logos come from any host the admin chose
+    // A plain <img>: logos come from any host the admin chose.
     return <img src={icon} alt={`${name} logo`} className={`${size} w-auto object-contain`} />;
   }
   return (

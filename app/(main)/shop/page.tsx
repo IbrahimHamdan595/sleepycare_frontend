@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useMemo, Suspense } from "react";
+import { useState, useMemo, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
@@ -17,22 +17,17 @@ function ShopPageContent() {
   const { data: categories = [] } = useCategories();
 
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [priceRange, setPriceRange] = useState<string>("all");
   const [sortBy, setSortBy] = useState<string>("name");
   const [showFilters, setShowFilters] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
 
   const ITEMS_PER_PAGE = 10;
 
   // The URL (?category=<id>) decides the category, so links from the menu,
   // the footer and product pages open the right list.
-  useEffect(() => {
-    setSelectedCategory(categoryParam ?? "all");
-  }, [categoryParam]);
+  const selectedCategory = categoryParam ?? "all";
 
   const chooseCategory = (id: string) => {
-    setSelectedCategory(id);
     router.replace(id === "all" ? "/shop" : `/shop?category=${id}`, { scroll: false });
   };
 
@@ -78,10 +73,12 @@ function ShopPageContent() {
     return result;
   }, [products, selectedCategory, priceRange, searchQuery, sortBy]);
 
-  // Reset to page 1 when filters change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedCategory, priceRange, searchQuery, sortBy]);
+  // The page goes back to 1 whenever the filters change.
+  const filterKey = `${selectedCategory}|${priceRange}|${searchQuery}|${sortBy}`;
+  const [pageState, setPageState] = useState({ key: filterKey, page: 1 });
+  const currentPage = pageState.key === filterKey ? pageState.page : 1;
+  const setCurrentPage = (next: number | ((prev: number) => number)) =>
+    setPageState({ key: filterKey, page: typeof next === "function" ? next(currentPage) : next });
 
   // Calculate paginated products
   const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);

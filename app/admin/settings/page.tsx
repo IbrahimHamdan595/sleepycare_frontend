@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/Button";
 import { adminSettingsApi, settingsApi } from "@/lib/api/api";
@@ -37,18 +37,19 @@ const FIELDS: { key: keyof StoreSettings; label: string; hint: string; suffix: s
 export default function AdminSettingsPage() {
   const queryClient = useQueryClient();
   const { data, isLoading, isError } = useQuery({ queryKey: ["settings"], queryFn: () => settingsApi.get() });
-  const [form, setForm] = useState<Record<keyof StoreSettings, string> | null>(null);
+  // The saved settings until the admin edits a field.
+  const [edited, setForm] = useState<Record<keyof StoreSettings, string> | null>(null);
+  const form =
+    edited ??
+    (data
+      ? {
+          delivery_fee: String(data.delivery_fee),
+          free_delivery_threshold: String(data.free_delivery_threshold),
+          tax_rate_percent: String(data.tax_rate_percent),
+        }
+      : null);
   const [saved, setSaved] = useState(false);
 
-  useEffect(() => {
-    if (data && !form) {
-      setForm({
-        delivery_fee: String(data.delivery_fee),
-        free_delivery_threshold: String(data.free_delivery_threshold),
-        tax_rate_percent: String(data.tax_rate_percent),
-      });
-    }
-  }, [data, form]);
 
   const save = useMutation({
     mutationFn: (settings: StoreSettings) => adminSettingsApi.update(settings),
