@@ -1,32 +1,26 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Mail, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { authApi } from '@/lib/api/api';
 import { useAuthStore } from '@/lib/store/auth';
 import { safeRedirect } from '@/lib/safeRedirect';
-import { useHydrated } from '@/lib/hooks/useHydrated';
 
 const inputClass =
   'w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg placeholder:text-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none';
 
-/** Where the shopper was going before being asked to sign in (e.g. /checkout). */
-const redirectParam = () =>
-  typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('redirect');
-
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  // The server has no address bar: read ?redirect= only after the first render,
-  // so the link the browser keeps is the one with the redirect.
-  const redirect = useHydrated() ? redirectParam() : null;
+  // Where the shopper was going before being asked to sign in (e.g. /checkout).
+  const redirect = useSearchParams().get('redirect');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,7 +31,7 @@ export default function LoginPage() {
       await authApi.login(email, password);
       const user = await authApi.getCurrentUser();
       setUser(user);
-      router.push(safeRedirect(redirectParam(), user.role === 'admin' ? '/admin' : '/shop'));
+      router.push(safeRedirect(redirect, user.role === 'admin' ? '/admin' : '/shop'));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'That email and password don’t match. Please try again.');
     } finally {
@@ -116,5 +110,23 @@ export default function LoginPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+// useSearchParams needs a Suspense boundary on a prerendered page.
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="w-full max-w-md">
+          <div className="bg-white rounded-2xl shadow-xl p-8 text-center" role="status">
+            <div className="animate-spin w-8 h-8 border-4 border-primary-700 border-t-transparent rounded-full mx-auto" aria-hidden="true"></div>
+            <span className="sr-only">Loading</span>
+          </div>
+        </div>
+      }
+    >
+      <LoginForm />
+    </Suspense>
   );
 }

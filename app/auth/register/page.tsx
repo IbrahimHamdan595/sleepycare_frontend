@@ -1,20 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { Mail, Lock, User } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { authApi } from '@/lib/api/api';
 import { useAuthStore } from '@/lib/store/auth';
 import { safeRedirect } from '@/lib/safeRedirect';
-import { useHydrated } from '@/lib/hooks/useHydrated';
 
 const inputClass =
   'w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg placeholder:text-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none';
-
-const redirectParam = () =>
-  typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('redirect');
 
 const FIELDS = [
   { name: 'name', label: 'Full name', type: 'text', autoComplete: 'name', icon: User },
@@ -23,14 +19,14 @@ const FIELDS = [
   { name: 'confirmPassword', label: 'Repeat the password', type: 'password', autoComplete: 'new-password', icon: Lock },
 ] as const;
 
-export default function RegisterPage() {
+function RegisterForm() {
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
   const [formData, setFormData] = useState({ name: '', email: '', password: '', confirmPassword: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  // Read ?redirect= only after the first render (see the login page).
-  const redirect = useHydrated() ? redirectParam() : null;
+  // Where the shopper was going before being asked to sign in (e.g. /checkout).
+  const redirect = useSearchParams().get('redirect');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,7 +43,7 @@ export default function RegisterPage() {
       const user = await authApi.getCurrentUser();
       setUser(user);
       // Signed in already: carry on to where they were going (e.g. checkout).
-      router.push(safeRedirect(redirectParam()));
+      router.push(safeRedirect(redirect));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'We couldn’t create your account. Please try again.');
     } finally {
@@ -107,5 +103,23 @@ export default function RegisterPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+// useSearchParams needs a Suspense boundary on a prerendered page.
+export default function RegisterPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="w-full max-w-md">
+          <div className="bg-white rounded-2xl shadow-xl p-8 text-center" role="status">
+            <div className="animate-spin w-8 h-8 border-4 border-primary-700 border-t-transparent rounded-full mx-auto" aria-hidden="true"></div>
+            <span className="sr-only">Loading</span>
+          </div>
+        </div>
+      }
+    >
+      <RegisterForm />
+    </Suspense>
   );
 }
