@@ -36,3 +36,8 @@ next-env.d.ts
 # Never commit env files (they hold keys); the example has none.
 .env*
 !.env.example
+
+# Cloudflare Workers build output and local state
+.open-next
+.wrangler
+.dev.vars*

@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sleepycare-frontend",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Lets the worker call itself (required by the adapter); matches "name".
+    { "binding": "WORKER_SELF_REFERENCE", "service": "sleepycare-frontend" }
+  ],
+  // next/image resizing through Cloudflare Images (5,000 unique resizes a month free).
+  "images": { "binding": "IMAGES" },
+  // Request logs in the Cloudflare dashboard.
+  "observability": { "enabled": true }
+  // Secrets (RESEND_API_KEY, INTERNAL_API_SECRET) and settings (RESEND_FROM_EMAIL,
+  // CONTACT_TO_EMAIL) are set with `wrangler secret put` / the dashboard, never here.
+}
