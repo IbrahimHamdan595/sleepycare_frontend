@@ -188,7 +188,7 @@ Soft and dependable: clear teal blocks that are easy to hit and easy to read.
 
 ### Chips and badges
 - **Category chip:** Mint ground, Night Teal text, fully round.
-- **Stock badge:** red ground with dark red text for "Out of stock"; amber ground with dark amber text for "Only N left". Both pass AA.
+- **Stock badge:** a dark grey ground with white text for "Out of stock" (on the product photo); amber ground with dark amber text for "Only N left". Both pass AA.
 - **Order status badge:** one tint per status (Received, Being prepared, On its way, Delivered, Cancelled), dark text on a light tint of the same hue.
 
 ### Cards / Containers
