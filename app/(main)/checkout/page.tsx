@@ -13,13 +13,7 @@ import { useHydrated } from "@/lib/hooks/useHydrated";
 import { useStoreSettings } from "@/lib/hooks/useSettings";
 import { estimateTotals } from "@/lib/pricing";
 import { orderNumber } from "@/lib/orders";
-import {
-  GOVERNORATES,
-  toShippingInfo,
-  validateShipping,
-  type ShippingErrors,
-  type ShippingForm,
-} from "@/lib/checkout";
+import { GOVERNORATES, toShippingInfo, validateShipping, type ShippingErrors, type ShippingForm, orderErrorMessage } from "@/lib/checkout";
 import type { OrderRead } from "@/lib/api/types";
 
 const inputClass = (hasError: boolean) =>
@@ -183,11 +177,7 @@ export default function CheckoutPage() {
       setPlacedOrder(order);
       window.scrollTo({ top: 0 });
     } catch (error) {
-      setSubmitError(
-        error instanceof Error && error.message
-          ? error.message
-          : "We couldn't place your order. Please try again."
-      );
+      setSubmitError(orderErrorMessage(error, items));
     }
   };
 

@@ -1,4 +1,5 @@
 import type { ShippingInfo } from './api/types';
+import { ApiRequestError } from './api/client';
 
 /** Lebanon's governorates; the backend accepts exactly these. */
 export const GOVERNORATES = [
@@ -50,4 +51,18 @@ export function toShippingInfo(form: ShippingForm): ShippingInfo {
     governorate: form.governorate,
     notes: form.notes.trim() || null,
   };
+}
+
+/**
+ * What to tell the shopper when placing the order fails. A product deleted
+ * since it went into the cart is named from the cart (the server only knows
+ * its id); other problems use the server's own message.
+ */
+export function orderErrorMessage(error: unknown, cart: { id: string; name: string }[]): string {
+  const missingId = error instanceof ApiRequestError ? error.body.product_id : undefined;
+  if (typeof missingId === 'string') {
+    const name = cart.find((item) => item.id === missingId)?.name;
+    return `${name ?? 'An item in your cart'} is no longer sold. Remove it from your cart and try again.`;
+  }
+  return error instanceof ApiRequestError && error.message ? error.message : "We couldn't place your order. Please try again.";
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { toShippingInfo, validateShipping, type ShippingForm } from '@/lib/checkout';
+import { ApiRequestError } from '@/lib/api/client';
+import { orderErrorMessage, toShippingInfo, validateShipping, type ShippingForm } from '@/lib/checkout';
 
 const valid: ShippingForm = {
   full_name: 'Rana Haddad',
@@ -38,5 +39,28 @@ describe('toShippingInfo', () => {
       governorate: 'Beirut',
       notes: null,
     });
+  });
+});
+
+describe('orderErrorMessage', () => {
+  const cart = [{ id: 'p1', name: 'Travel Pack 10' }];
+
+  it('names a cart item that is no longer sold, never its id', () => {
+    const error = new ApiRequestError(404, { detail: 'An item in your cart is no longer sold.', product_id: 'p1' });
+    expect(orderErrorMessage(error, cart)).toBe('Travel Pack 10 is no longer sold. Remove it from your cart and try again.');
+  });
+
+  it('still makes sense if that item is not in the cart any more', () => {
+    const error = new ApiRequestError(404, { detail: 'An item in your cart is no longer sold.', product_id: 'gone' });
+    expect(orderErrorMessage(error, cart)).toBe('An item in your cart is no longer sold. Remove it from your cart and try again.');
+  });
+
+  it("shows the server's own message otherwise, such as running out of stock", () => {
+    const error = new ApiRequestError(400, { detail: 'Insufficient stock for Travel Pack 10' });
+    expect(orderErrorMessage(error, cart)).toBe('Insufficient stock for Travel Pack 10');
+  });
+
+  it('has a plain fallback for network failures', () => {
+    expect(orderErrorMessage(new TypeError('Failed to fetch'), cart)).toBe("We couldn't place your order. Please try again.");
   });
 });
