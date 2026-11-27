@@ -37,8 +37,8 @@ function buildFaqs({ delivery_fee, free_delivery_threshold, tax_rate_percent }: 
     },
     {
       category: 'Ordering & payment',
-      question: 'Can I cancel my order?',
-      answer: 'Yes. Call or message us on +961 78 749 190 as soon as you can and we will cancel it for you.',
+      question: 'I need to cancel my order. What do I do?',
+      answer: 'Call or message us on +961 78 749 190 as soon as you can, with your order number.',
     },
     {
       category: 'Delivery',
@@ -49,12 +49,12 @@ function buildFaqs({ delivery_fee, free_delivery_threshold, tax_rate_percent }: 
     {
       category: 'Delivery',
       question: 'How much is delivery?',
-      answer: `${deliveryCost}${tax} Your cart shows the exact total before you order.`,
+      answer: `${deliveryCost}${tax} Your cart shows the delivery fee and the total before you order.`,
     },
     {
       category: 'Delivery',
       question: 'When will my order arrive?',
-      answer: 'We prepare orders within one working day and deliver Monday to Saturday. We call you before we come.',
+      answer: 'We prepare orders within one working day and deliver Monday to Saturday. We contact you before delivery.',
     },
     {
       category: 'Delivery',

@@ -16,7 +16,7 @@ const STEPS = [
   },
   {
     title: 'Pay when it arrives',
-    body: 'We call before we come. You pay in cash at the door, so there is nothing to pay online.',
+    body: 'We contact you before delivery. You pay in cash at the door, so there is nothing to pay online.',
   },
 ];
 

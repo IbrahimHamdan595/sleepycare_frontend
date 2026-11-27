@@ -93,8 +93,9 @@ export default function ShippingPage() {
             </p>
 
             <p>
-              <strong className="text-gray-900">Before we come:</strong> We call
-              you to check you are home and to confirm the address.
+              <strong className="text-gray-900">Before delivery:</strong> We
+              contact you by email or phone to check you are available and to
+              confirm the address.
             </p>
           </div>
         </div>
