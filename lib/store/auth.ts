@@ -8,20 +8,28 @@ interface AuthStore {
   user: UserRead | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  /** True when the server refused the stored sign-in (expired), not when the user signed out. */
+  sessionExpired: boolean;
   setUser: (user: UserRead | null) => void;
   logout: () => void;
+  expireSession: () => void;
   checkAuth: () => Promise<void>;
 }
+
+const clearStoredSignIn = () => {
+  authApi.logout();
+  if (typeof window !== 'undefined') {
+    localStorage.removeItem('auth-storage');
+    localStorage.removeItem('token');
+  }
+};
 
 export const useAuthStore = create<AuthStore>()(
   persist(
     (set, get) => {
       // Register the token expired callback (only on client side)
       if (typeof window !== 'undefined') {
-        setOnTokenExpired(() => {
-          const { logout } = get();
-          logout();
-        });
+        setOnTokenExpired(() => get().expireSession());
       }
 
       return {
@@ -29,47 +37,35 @@ export const useAuthStore = create<AuthStore>()(
         isAuthenticated: false,
         // Checked once per page load by AuthBootstrap when a token is stored.
         isLoading: false,
+        sessionExpired: false,
 
         setUser: (user: UserRead | null) => {
           set({
             user,
             isAuthenticated: !!user,
-            isLoading: false
+            isLoading: false,
+            sessionExpired: false,
           });
         },
 
         logout: () => {
-          authApi.logout();
-          if (typeof window !== 'undefined') {
-            localStorage.removeItem('auth-storage');
-            localStorage.removeItem('token');
-          }
-          set({
-            user: null,
-            isAuthenticated: false,
-            isLoading: false
-          });
+          clearStoredSignIn();
+          set({ user: null, isAuthenticated: false, isLoading: false, sessionExpired: false });
+        },
+
+        expireSession: () => {
+          clearStoredSignIn();
+          set({ user: null, isAuthenticated: false, isLoading: false, sessionExpired: true });
         },
 
         checkAuth: async () => {
           try {
             const user = await authApi.getCurrentUser();
-            set({
-              user,
-              isAuthenticated: true,
-              isLoading: false
-            });
+            set({ user, isAuthenticated: true, isLoading: false, sessionExpired: false });
           } catch {
-            // Token is invalid or expired - clear auth state
-            if (typeof window !== 'undefined') {
-              localStorage.removeItem('auth-storage');
-              localStorage.removeItem('token');
-            }
-            set({
-              user: null,
-              isAuthenticated: false,
-              isLoading: false
-            });
+            // A 401 has already ended the session (the API client calls expireSession).
+            // Any other failure, such as the server waking up, keeps the shopper signed in.
+            set({ isLoading: false });
           }
         },
       };

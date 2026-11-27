@@ -3,10 +3,22 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://sleepycare-backend.o
 export interface ApiError {
   /** A message, or a list of messages for form validation errors. */
   detail: string | string[];
+  /** Extra fields some errors carry, such as product_id. */
+  [key: string]: unknown;
 }
 
 const messageFrom = (error: ApiError, status: number) =>
   Array.isArray(error.detail) ? error.detail.join(". ") : error.detail || `HTTP ${status}`;
+
+/** A failed API call: the readable message, plus the status and the server's whole reply. */
+export class ApiRequestError extends Error {
+  constructor(
+    public status: number,
+    public body: ApiError
+  ) {
+    super(messageFrom(body, status));
+  }
+}
 
 // Token expiry handling callback
 let onTokenExpired: (() => void) | null = null;
@@ -87,7 +99,7 @@ class ApiClient {
         detail: "An error occurred",
       }));
       console.error("API Error:", error);
-      throw new Error(messageFrom(error, response.status));
+      throw new ApiRequestError(response.status, error);
     }
 
     // Handle 204 No Content
@@ -158,7 +170,7 @@ class ApiClient {
       const error: ApiError = await response.json().catch(() => ({
         detail: "An error occurred",
       }));
-      throw new Error(messageFrom(error, response.status));
+      throw new ApiRequestError(response.status, error);
     }
 
     return response.json();
@@ -182,7 +194,7 @@ class ApiClient {
       const error: ApiError = await response.json().catch(() => ({
         detail: "An error occurred",
       }));
-      throw new Error(messageFrom(error, response.status));
+      throw new ApiRequestError(response.status, error);
     }
 
     return response.json();
