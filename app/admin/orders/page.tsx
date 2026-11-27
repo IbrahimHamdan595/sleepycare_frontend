@@ -5,7 +5,7 @@ import { Search, X } from "lucide-react";
 import type { OrderRead } from "@/lib/api/types";
 import { formatPrice } from "@/lib/utils";
 import { useAdminOrders, useUpdateOrder } from "@/lib/hooks/useQueries";
-import { ORDER_STATUSES, STATUS_LABELS, orderNumber, statusLabel, statusStyle, type OrderStatus } from "@/lib/orders";
+import { ORDER_STATUSES, STATUS_LABELS, orderNumber, statusLabel, statusStyle, type OrderStatus, deliveryLabel } from "@/lib/orders";
 
 function matches(order: OrderRead, query: string) {
   if (!query) return true;
@@ -130,7 +130,7 @@ function OrderDetails({ order, onClose }: { order: OrderRead; onClose: () => voi
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-gray-700">Delivery</dt>
-                  <dd>{order.delivery_fee ? formatPrice(order.delivery_fee) : "Free"}</dd>
+                  <dd>{deliveryLabel(order)}</dd>
                 </div>
                 {order.tax > 0 && (
                   <div className="flex justify-between">

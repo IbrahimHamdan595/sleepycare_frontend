@@ -1,3 +1,5 @@
+import { formatPrice } from './utils';
+
 /** Order statuses in the order an order moves through them; the backend accepts exactly these. */
 export const ORDER_STATUSES = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
@@ -36,3 +38,7 @@ export const statusStyle = (status: string) => (isOrderStatus(status) ? STATUS_S
 
 /** A short order number people can read out on the phone: #1A2B3C4D. */
 export const orderNumber = (id: string) => `#${id.slice(-8).toUpperCase()}`;
+
+/** The delivery line of an order. Old orders (saved before checkout recorded the address) never stored their delivery charge. */
+export const deliveryLabel = (order: { shipping: unknown; delivery_fee: number }) =>
+  order.shipping == null ? 'Not recorded' : order.delivery_fee ? formatPrice(order.delivery_fee) : 'Free';

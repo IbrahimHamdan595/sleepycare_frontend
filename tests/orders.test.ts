@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ORDER_STATUSES, STATUS_LABELS, orderNumber, statusStep } from '@/lib/orders';
+import { ORDER_STATUSES, STATUS_LABELS, deliveryLabel, orderNumber, statusStep } from '@/lib/orders';
 
 describe('order statuses', () => {
   it('are the same list the backend accepts, each with a label', () => {
@@ -14,5 +14,18 @@ describe('order statuses', () => {
 
   it('give short order numbers', () => {
     expect(orderNumber('cmww1zwr0000abcd1234efgh')).toBe('#1234EFGH');
+  });
+});
+
+describe('the delivery line of an order', () => {
+  const shipping = { full_name: 'Rana', phone: '70 123 456', address: 'Hamra 12', city: 'Beirut', governorate: 'Beirut', notes: null };
+
+  it('shows the fee, or Free', () => {
+    expect(deliveryLabel({ shipping, delivery_fee: 9.99 })).toBe('$9.99');
+    expect(deliveryLabel({ shipping, delivery_fee: 0 })).toBe('Free');
+  });
+
+  it('says "Not recorded" for old orders, which never saved their delivery charge', () => {
+    expect(deliveryLabel({ shipping: null, delivery_fee: 0 })).toBe('Not recorded');
   });
 });

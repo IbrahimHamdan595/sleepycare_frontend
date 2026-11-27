@@ -7,7 +7,7 @@ import { useOrders, useProducts } from "@/lib/hooks/useQueries";
 import { useRequireSignIn } from "@/lib/hooks/useRequireSignIn";
 import { formatPrice } from "@/lib/utils";
 import type { OrderRead } from "@/lib/api/types";
-import { STATUS_LABELS, TRACKER_STEPS, orderNumber, statusLabel, statusStep, statusStyle } from "@/lib/orders";
+import { STATUS_LABELS, TRACKER_STEPS, orderNumber, statusLabel, statusStep, statusStyle, deliveryLabel } from "@/lib/orders";
 
 function Tracker({ status }: { status: string }) {
   const step = statusStep(status);
@@ -96,7 +96,7 @@ function OrderCard({ order, nameOf }: { order: OrderRead; nameOf: (id: string, s
               </div>
               <div className="flex justify-between">
                 <dt className="text-gray-700">Delivery</dt>
-                <dd>{order.delivery_fee ? formatPrice(order.delivery_fee) : "Free"}</dd>
+                <dd>{deliveryLabel(order)}</dd>
               </div>
               {order.tax > 0 && (
                 <div className="flex justify-between">
