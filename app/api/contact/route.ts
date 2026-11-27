@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { SHOP, emailLayout, escapeHtml, sendEmail } from '@/lib/email';
+import { clientAddress, isRateLimited } from '@/lib/rateLimit';
 
 // The public contact form. It can only ever email the shop itself
 // (CONTACT_TO_EMAIL), with the visitor as the reply-to address, so it can't
@@ -20,6 +21,15 @@ const text = (value: unknown, max: number) =>
   typeof value === 'string' && value.trim().length > 0 && value.length <= max ? value.trim() : null;
 
 export async function POST(request: Request) {
+  // A few messages an hour per address: spam would otherwise use up the email
+  // quota that order confirmations and password resets also need.
+  if (isRateLimited(`contact:${clientAddress(request)}`, 5, 60 * 60 * 1000)) {
+    return NextResponse.json(
+      { error: "You've sent several messages in a short time. Please try again in an hour, or call us on +961 78 749 190." },
+      { status: 429 }
+    );
+  }
+
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { escapeHtml, setEmailSenderForTests } from '@/lib/email';
+import { resetRateLimitsForTests } from '@/lib/rateLimit';
 import { POST as forgotPassword } from '@/app/api/auth/forgot-password/route';
 import { POST as orderConfirmation } from '@/app/api/orders/confirmation/route';
 import { POST as contact } from '@/app/api/contact/route';
@@ -10,6 +11,7 @@ let sent: Mail[] = [];
 let sendWorks = true;
 
 beforeEach(() => {
+  resetRateLimitsForTests();
   sent = [];
   sendWorks = true;
   process.env.INTERNAL_API_SECRET = 'shared-secret';
@@ -122,6 +124,23 @@ describe('contact route', () => {
     expect((await contact(post('https://shop.test/api/contact', { ...message, message: 'x'.repeat(5001) }))).status).toBe(400);
     expect((await contact(post('https://shop.test/api/contact', { ...message, email: 'not-an-email' }))).status).toBe(400);
     expect(sent).toEqual([]);
+  });
+
+  it('lets one address send 5 messages an hour, then asks it to wait', async () => {
+    const from = (ip: string) =>
+      new Request('https://shop.test/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': `${ip}, 10.0.0.1` },
+        body: JSON.stringify(message),
+      });
+    for (let i = 0; i < 5; i++) expect((await contact(from('198.51.100.4'))).status).toBe(200);
+
+    const blocked = await contact(from('198.51.100.4'));
+    expect(blocked.status).toBe(429);
+    expect((await blocked.json()).error).toMatch(/try again in an hour, or call us/);
+
+    expect((await contact(from('198.51.100.5'))).status).toBe(200);
+    expect(sent).toHaveLength(6);
   });
 
   it('reports a failed send instead of claiming success', async () => {
